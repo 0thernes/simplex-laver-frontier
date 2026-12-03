@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# Mirror of root formalization.yaml inside lean/ for Palomar toolchain discovery
+schema_version: "1.3"
+title: "The Self-Distributive & Higher-Simplex Frontier"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+affiliation: "Independent Researcher, Spokane, WA, USA"
+lean_toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+challenge_file: "Challenge.lean"
+solution_file: "Solution.lean"
+palomar_challenge_file: "PalomarChallenge.lean"
+palomar_solution_file: "PalomarSolution.lean"
+comparator_config: "comparator.json"
+axiom_audit_file: "VerifyAxioms.lean"
+statement_fidelity_file: "STATEMENT_FIDELITY.md"
+permitted_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+total_lean_theorems: 28700
+open_conjecture_status: "LaverPeriodConjecture: OPEN (exact biconditional reduction only)"

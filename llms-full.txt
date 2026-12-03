@@ -1,0 +1,59 @@
+# Simplex-Laver Frontier — Full Agent Context (`llms-full.txt`)
+
+## Identity & Epistemic Boundaries
+- Author: Alexander Stephen Donahue (`Alexander S. Donahue`), ORCID `0009-0006-8168-9648`, Independent Researcher, Spokane, WA, USA (`0_0@0thernes.art`).
+- Peer Review Status: **Not peer reviewed.** Public independent research preprint + formally verified software artifact.
+- AI Assistance: Disclosed transparently in `docs/ai.md`, `README.md`, and `paper/main.tex`. Every mathematical theorem is independently checked by the Lean 4.35.0 kernel and five independent external type-checkers (`leanchecker`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche --verified`, `con-ron --verified`), plus cross-checked across 6 programming languages.
+
+## Verified Quantitative Ledger
+1. **Lean 4.35.0 Formalization (Zero Mathlib, Zero `sorry`, Zero `admit`, Zero `native_decide`, Zero custom axioms):**
+   - Modules: `56` Palomar `module`-header Lean files (`lean/SimplexLaver/**/*.lean`, `lean/Challenge.lean`, `lean/Solution.lean`, `lean/PalomarSolution.lean`).
+   - Total machine-checked theorems: **`28,700`**.
+   - Axioms strictly within Lean 4.35.0 standard foundation `[propext, Classical.choice, Quot.sound]`; `QuantumSimplex` and all `28,500+` `LDAtlas` theorems use at most `[propext, Quot.sound]`.
+   - Six independent kernels verified (`results/lean_six_kernels_receipt.json`):
+     - `lake build` (Lean 4.35.0 primary kernel): PASS
+     - `leanchecker --fresh PalomarSolution`: PASS
+     - `leanchecker-paranoid --fresh PalomarSolution`: PASS
+     - `nanoda_bin` (Rust independent verifier over 19.0 MB targeted `leanexport` cone): PASS
+     - `con-leche --verified` (C++ independent verifier): PASS
+     - `con-ron --verified` (Rust independent verifier): PASS
+     - Negative tamper test (`laverRow1Period 3 = 5`): REJECTED (`rc=1`, PASS).
+
+2. **Chain 1 — LD-ETP Implication Atlas (`SimplexLaver.LDAtlas`):**
+   - Laws: `M = 158` universal identities strictly inside Left-Distributive algebras (`x*(y*z) = (x*y)*(x*z)`).
+   - Ordered pairs: `158 × 157 = 24,806`, `0` unresolved.
+   - Breakdown: `5,753` equational implications (synthesized from `1,699` pure term-mode C++20 rewrite proofs), `19,040` finite countermodels across `42` minimal LD-algebras (`data/ld_models_library.json`), and `13` countermodels from Marshall Hall's symbolic 81-element non-medial commutative distributive Steiner quasigroup on `(Fin 3)^4` (`Hall81.lean`).
+   - Poset structure: `113` exact SCC equivalence classes, `240` Hasse cover edges.
+
+3. **Chain 2 — Laver Table Tower & Rigidity (`SimplexLaver.LaverTower`, `LaverCert9`):**
+   - Zero-Mathlib existence, uniqueness, strict climb, top-column absorption, and Left Self-Distributivity of `A_n` for ALL `n : Nat`.
+   - Canonical quotient homomorphism tower `π_n : A_{n+1} ↠ A_n` for ALL `n`.
+   - Universal non-associativity of `A_n` for ALL `n ≥ 2` (solving YBE while obstructing shelf-Pentagon).
+   - Universal Power-of-Two Rigidity Theorem: `∀ m ≥ 1, (∃ op, IsCyclicShiftLD m op) ↔ ∃ n, m = 2^n`.
+   - Certified OEIS A098820 periods `A_0 .. A_9`: `[1, 1, 2, 4, 4, 8, 8, 8, 8, 16]` via linear-time `RowTrie` reflection (`511` rows, `6,479` entries of `A_9`).
+   - Exact biconditional Playbook Section 4.3 reduction: `LaverPeriodConjecture ↔ H_InfinitelyManyMidpointTraps`. Parent `I_3` conjecture remains **OPEN** in ZFC (`REDUCTION_ONLY`).
+
+4. **Chain 3 — Simplex Trinity & Order-3 Pentagon Erratum (`SimplexTrinity`, `PentagonOrder3`, `PentagonOrder3Cert`):**
+   - Exact biconditionals over arbitrary types: `ConstYBE ↔ LD`, `BraidedYBE ↔ LD`, `Pentagon ↔ Assoc`, `YBE ∩ Pentagon ↔ Assoc LD`, and Catino–Mazzotta–Miccoli (CMM) 3-axiom equivalence.
+   - Order-2 Pentagon: `24` labeled (`13` non-iso), `5` bijective (`3` non-iso), `5` involutive, `16` also Constant YBE.
+   - Order-3 Pentagon complete refutation-tree classification of all `3^18 = 387,420,489` maps (`AssocTree` `1,231` nodes + `24` `ThetaTree`s `5,913` nodes):
+     - Total: **exactly `198` non-isomorphic (`1,115` labeled)** solutions, Burnside `(1115 + 3·23 + 2·2)/6 = 198`.
+     - Certifies a **4-class erratum** vs. Mazzotta (2020, Appendix B; 2025, *Comm. Math.* 33(3), arXiv:2312.16958v6, Section 1) count of `202`.
+     - Subclass spectrum (non-iso / labeled): bijective `3 / 7`, involutive `1 / 1`, idempotent `71 / 380`, Braided YBE `83 / 449`, Constant YBE `63 / 335`.
+   - 3-Simplex Zamolodchikov Tetrahedron: infinite multi-qubit Toffoli & integer Heisenberg families, all `26` Lean-certified bijective 2-color maps (`22` involutive + `4` non-involutive), exhaustive `8^8` ASM/C11/Rust census (`406` labeled / `227` non-iso).
+
+5. **Chain 4 — Quantum Entanglement Barrier & Constructive 2-Unitary YBE (`QuantumSimplex`):**
+   - Exact integer rack collision-energy formula + **Universal Sub-Haar Rack Entanglement Barrier**: `∀ d ≥ 2`, every finite rack/quandle YBE permutation gate satisfies `e_p(R_X) ≤ d(d-1)/(d+1)^2 < (d-1)^2/(d^2+1) = e_p(Haar)`.
+   - Universal 2-Unitary Pentagon No-Go Theorem (`∀ |α| ≥ 2`).
+   - `d = 3` 2-unitary YBE impossibility (`0 / 72` OLS(3)).
+   - `d = 4` exact classification (`24 / 6,912` OLS(4) Braided YBE, `24` Constant YBE, `0` Pentagon).
+   - Constructive infinite family `R_Frob^(m)(x,y) = (ωx + ȳ, ω²x̄ + ω²y)` of involutive 2-unitary `AME(4, 4^m)` Braided YBE gates for ALL `m ≥ 1` (`e_p = (d-1)/(d+1) > e_p(Haar)`).
+   - Live Moonlab WebAssembly 858-circuit replay (`results/moonlab_replay_receipt.json`, tagged `numerical_approximation`): `Q_4` `e_p = 0.480000000000000` (err `1.11e-16`), `R_Frob^(1)` `e_p = 0.600000000000000` (err `0.00e+0`), 6-qubit YBE & Toffoli Tetrahedron `L2 = 0.00e+0`.
+
+## Polyglot Engineering Stack
+- `asm/simplex_kernels.S` + `c/simplex_engine.c` + `c/fuzz_simplex.c`: x86-64 GAS Assembly + ISO C11 (`-Wall -Wextra -Werror -Wpedantic -Wconversion -Wshadow`) + LLVM libFuzzer harness.
+- `cpp/ld_equational_prover.cpp`: C++20 bidirectional rewrite engine synthesizing `1,699` Lean proofs.
+- `rust/src/main.rs`: `#![forbid(unsafe_code)]`, zero external crates.
+- `zig/src/main.zig`: Zig 0.17.1 bare-metal engine.
+- `reference/naive_oracle.py`: Independent exact Python (`int`/`Fraction`) oracle with strict `bool` rejection.
+- `third_party/moonlab/`: Pinned Tsotchke Moonlab WebAssembly statevector simulator (`moonlab.js`, `moonlab.wasm`, SHA-256 verified).

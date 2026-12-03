@@ -1,0 +1,161 @@
+{
+  "epistemic_label": "numerical_approximation",
+  "engine": "Tsotchke Moonlab WebAssembly (IEEE-754 float64 statevector simulator)",
+  "pinned_sha256": {
+    "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
+    "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+  },
+  "mub_2design_2qubit": {
+    "bases": 5,
+    "states_per_basis": 4,
+    "total_states": 20,
+    "max_overlap_error": 8.881784197001252e-16
+  },
+  "gates_d4_4qubit": {
+    "tetrahedral_quandle_Q4": {
+      "cnot_count": 13,
+      "cnot_circuit": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "basis_permutation_max_error": 0,
+      "mub_circuits_run": 400,
+      "measured_entangling_power": 0.47999999999999987,
+      "exact_rational_ep": "12/25",
+      "exact_decimal_ep": 0.48,
+      "abs_error_vs_exact": 1.1102230246251565e-16,
+      "max_linear_entropy_on_mub": 0.7499999999999998,
+      "braided_ybe_6qubit_l2_error": 0,
+      "below_haar_average": true
+    },
+    "frobenius_2unitary_Frob1": {
+      "cnot_count": 14,
+      "cnot_circuit": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "basis_permutation_max_error": 0,
+      "mub_circuits_run": 400,
+      "measured_entangling_power": 0.6,
+      "exact_rational_ep": "3/5",
+      "exact_decimal_ep": 0.6,
+      "abs_error_vs_exact": 0,
+      "max_linear_entropy_on_mub": 0.7499999999999998,
+      "braided_ybe_6qubit_l2_error": 0,
+      "exceeds_haar_average": true,
+      "reaches_ame_ceiling": true
+    },
+    "haar_average_d4_reference": {
+      "exact_rational": "9/17",
+      "exact_decimal": 0.5294117647058824
+    }
+  },
+  "toffoli_3simplex_tetrahedron_6qubit": {
+    "l2_error_lhs_vs_rhs": 0
+  },
+  "total_moonlab_circuits_executed": 858
+}

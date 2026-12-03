@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simplex-laver-frontier"
+version = "1.0.0"
+description = "Machine-checked Self-Distributive Equational Atlas (28,700 Lean 4 theorems), Universal Laver Power-of-Two Rigidity, Order-3 Pentagon Classification, and 2-Unitary Yang-Baxter Quantum Gates"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [
+  { name = "Alexander Stephen Donahue", email = "0_0@0thernes.art" },
+]
+keywords = [
+  "lean4",
+  "self-distributivity",
+  "laver-tables",
+  "yang-baxter-equation",
+  "pentagon-equation",
+  "tetrahedron-equation",
+  "entangling-power",
+  "2-unitary",
+]
+dependencies = [
+  "matplotlib>=3.9",
+  "numpy>=2.0",
+  "pyyaml>=6.0",
+  "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "hypothesis>=6.100",
+  "pymupdf>=1.24",
+  "ruff>=0.6",
+  "mypy>=1.11",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true

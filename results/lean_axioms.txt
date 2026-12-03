@@ -1,0 +1,58 @@
+'Palomar.main_laver_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.main_laver_periods_and_i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.main_simplex_trinity_and_pentagon3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar.main_quantum_simplex_entanglement' depends on axioms: [propext, Quot.sound]
+'Palomar.main_ld_atlas_flagship' depends on axioms: [propext]
+'SimplexLaver.LaverTower.laverOp_isCyclicShiftLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLaver.LaverTower.laverOp_projection_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLaver.LaverTower.laverOp_not_assoc_all_ge2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLaver.LaverTower.cyclic_shift_ld_iff_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLaver.LaverTower.laver_exact_periods_A0_to_A9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLaver.LaverTower.laver_midpoint_trap_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLaver.LaverTower.laverRow1Period_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLaver.LaverTower.laver_unbounded_period_iff_midpoint_traps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SimplexLaver.SimplexTrinity.ybe_const_iff_ld' does not depend on any axioms
+'SimplexLaver.SimplexTrinity.ybe_braided_iff_ld' does not depend on any axioms
+'SimplexLaver.SimplexTrinity.pentagon_iff_assoc' does not depend on any axioms
+'SimplexLaver.SimplexTrinity.cmm_pentagon_three_axiom_equiv' does not depend on any axioms
+'SimplexLaver.SimplexTrinity.pentagon_order2_exact_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLaver.SimplexTrinity.toffoliVec_isTetrahedron' depends on axioms: [Quot.sound]
+'SimplexLaver.SimplexTrinity.heisenbergIntTetra_isTetrahedron' depends on axioms: [propext, Quot.sound]
+'SimplexLaver.SimplexTrinity.tetra2_all_26_bijective_certified' depends on axioms: [propext]
+'SimplexLaver.PentagonOrder3.pentagon_order3_exhaustive_completeness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SimplexLaver.PentagonOrder3.pentagon_order3_all_198_valid_canonical_sorted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SimplexLaver.PentagonOrder3.pentagon_order3_burnside_counts' depends on axioms: [propext]
+'SimplexLaver.PentagonOrder3.pentagon_order3_subclass_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLaver.QuantumSimplex.universal_sub_haar_rack_barrier' depends on axioms: [propext, Quot.sound]
+'SimplexLaver.QuantumSimplex.two_unitary_pentagon_ols_impossible' does not depend on any axioms
+'SimplexLaver.QuantumSimplex.scalar_linear_ybe_obstruction_int' depends on axioms: [propext, Quot.sound]
+'SimplexLaver.QuantumSimplex.involutive_block_char2_obstruction_int' depends on axioms: [propext, Quot.sound]
+'SimplexLaver.QuantumSimplex.two_unitary_ybe_d3_exhaustive_impossibility' depends on axioms: [propext]
+'SimplexLaver.QuantumSimplex.frobenius_f4m_involutive' depends on axioms: [propext, Quot.sound]
+'SimplexLaver.QuantumSimplex.frobenius_f4m_ols_2unitary' depends on axioms: [propext, Quot.sound]
+'SimplexLaver.QuantumSimplex.frobenius_f4m_braided_ybe' depends on axioms: [propext, Quot.sound]
+'SimplexLaver.QuantumSimplex.tetrahedralQ4_is_latin_quandle_and_ceiling' depends on axioms: [propext, Quot.sound]
+'SimplexLaver.LDAtlas.hall81_isLD' does not depend on any axioms
+'SimplexLaver.LDAtlas.hall81_comm' does not depend on any axioms
+'SimplexLaver.LDAtlas.hall81_idem' depends on axioms: [propext]
+'SimplexLaver.LDAtlas.hall81_invol' depends on axioms: [propext]
+'SimplexLaver.LDAtlas.ld_atlas_flagship_highlights' depends on axioms: [propext]
+'SimplexLaver.LDAtlas.ld_imp_0_152' does not depend on any axioms
+'SimplexLaver.LDAtlas.ld_nonimp_6_7' depends on axioms: [propext]
+'SimplexLaver.LDAtlas.ld_nonimp_157_1' does not depend on any axioms
+'SimplexLaver.WitnessesAndAdversarial.adversarial_non_pow2_cyclic_shift_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SimplexLaver.WitnessesAndAdversarial.adversarial_laver_obstructs_pentagon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SimplexLaver.WitnessesAndAdversarial.adversarial_infinite_ld_refutes_all_finite_periods' depends on axioms: [propext,
+ Quot.sound]
+'SimplexLaver.WitnessesAndAdversarial.adversarial_two_unitary_obstructions' depends on axioms: [propext]
+'SimplexLaver.WitnessesAndAdversarial.adversarial_no_rack_reaches_haar' depends on axioms: [propext, Quot.sound]

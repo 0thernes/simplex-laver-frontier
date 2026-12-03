@@ -1,0 +1,43 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean4_primary": {
+      "status": "PASS",
+      "build_seconds": 0.22,
+      "axioms_seconds": 0.83,
+      "audited_theorems": 47,
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "leanchecker": {
+      "status": "PASS",
+      "seconds": 95.69
+    },
+    "leanchecker_paranoid": {
+      "status": "PASS",
+      "seconds": 142.78
+    },
+    "nanoda_bin": {
+      "status": "PASS",
+      "seconds": 46.27
+    },
+    "con_leche": {
+      "status": "PASS",
+      "seconds": 15.08
+    },
+    "con_ron": {
+      "status": "PASS",
+      "seconds": 9.48
+    }
+  },
+  "export_bytes": 19014325,
+  "export_seconds": 1.45,
+  "negative_tamper_test": {
+    "status": "PASS",
+    "rejected_rc": 1,
+    "diagnostic_excerpt": "<stdin>:2:83: error: Tactic `decide` proved that the proposition"
+  }
+}

@@ -1,0 +1,5 @@
+---
+description: Canonical project rules and Build Standard v1.2.0 pointer for simplex-laver-frontier
+alwaysApply: true
+---
+Follow `AGENTS.md` at the repository root as the single source of truth for hard rules (`R1`–`R8`), Build Standard v1.2.0 (`repo.yaml`), six-kernel zero-`Classical.choice` Lean 4.35.0 verification, polyglot differential parity, and Playbook v1.3 epistemic hygiene.

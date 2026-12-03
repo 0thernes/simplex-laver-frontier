@@ -1,0 +1,590 @@
+{
+  "status": "PASS",
+  "parity_languages": [
+    "x86-64 GAS Assembly",
+    "ISO C11",
+    "C++20",
+    "Safe Rust",
+    "Zig 0.17.1",
+    "Python 3.13 Exact Oracle"
+  ],
+  "c11_asm_selftest": {
+    "mode": "selftest",
+    "null_bounds_ok": true,
+    "fuzz_trials": 100000,
+    "asm_c11_mismatches": 0,
+    "random_ld_hits": 11400,
+    "random_tetra2_hits": 4
+  },
+  "c11_asm_laver": {
+    "mode": "laver",
+    "periods": [
+      {
+        "n": 0,
+        "N": 1,
+        "period_row1": 1,
+        "ld_asm_verified": 1
+      },
+      {
+        "n": 1,
+        "N": 2,
+        "period_row1": 1,
+        "ld_asm_verified": 1
+      },
+      {
+        "n": 2,
+        "N": 4,
+        "period_row1": 2,
+        "ld_asm_verified": 1
+      },
+      {
+        "n": 3,
+        "N": 8,
+        "period_row1": 4,
+        "ld_asm_verified": 1
+      },
+      {
+        "n": 4,
+        "N": 16,
+        "period_row1": 4,
+        "ld_asm_verified": 1
+      },
+      {
+        "n": 5,
+        "N": 32,
+        "period_row1": 8,
+        "ld_asm_verified": 1
+      },
+      {
+        "n": 6,
+        "N": 64,
+        "period_row1": 8,
+        "ld_asm_verified": 1
+      },
+      {
+        "n": 7,
+        "N": 128,
+        "period_row1": 8,
+        "ld_asm_verified": 1
+      },
+      {
+        "n": 8,
+        "N": 256,
+        "period_row1": 8,
+        "ld_asm_verified": 2
+      },
+      {
+        "n": 9,
+        "N": 512,
+        "period_row1": 16,
+        "ld_asm_verified": 2
+      },
+      {
+        "n": 10,
+        "N": 1024,
+        "period_row1": 16,
+        "ld_asm_verified": 2
+      },
+      {
+        "n": 11,
+        "N": 2048,
+        "period_row1": 16,
+        "ld_asm_verified": 2
+      },
+      {
+        "n": 12,
+        "N": 4096,
+        "period_row1": 16,
+        "ld_asm_verified": 2
+      }
+    ],
+    "cyclic_rigidity_m1_to_64_exact_pow2": true
+  },
+  "c11_asm_pentagon": {
+    "mode": "pentagon",
+    "order2": {
+      "labeled": 24,
+      "non_isomorphic": 13,
+      "bijective_labeled": 5,
+      "bijective_non_iso": 3,
+      "involutive_labeled": 5,
+      "idempotent_labeled": 14,
+      "also_const_ybe_labeled": 16
+    },
+    "order3": {
+      "semigroups_labeled": 113,
+      "labeled": 1115,
+      "non_isomorphic": 198,
+      "bijective_labeled": 7,
+      "bijective_non_iso": 3,
+      "involutive_labeled": 1,
+      "involutive_non_iso": 1,
+      "idempotent_labeled": 380,
+      "idempotent_non_iso": 71,
+      "also_const_ybe_labeled": 335,
+      "also_const_ybe_non_iso": 63
+    }
+  },
+  "c11_asm_tetra2": {
+    "mode": "tetra2",
+    "search_space": 16777216,
+    "total_labeled": 406,
+    "non_isomorphic_s2": 227,
+    "involutive_total": 22,
+    "bijective_labeled": 26,
+    "bijective_non_isomorphic_s2": 21,
+    "bijective_non_involutive": 4,
+    "asm_vs_c11_mismatches": 0,
+    "bijective_maps": [
+      [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        6,
+        7,
+        4,
+        5,
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        7,
+        4,
+        3,
+        2,
+        5,
+        6,
+        1
+      ],
+      [
+        5,
+        4,
+        7,
+        6,
+        1,
+        0,
+        3,
+        2
+      ],
+      [
+        4,
+        6,
+        5,
+        7,
+        0,
+        2,
+        1,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7,
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        2,
+        5,
+        6,
+        1,
+        0,
+        7,
+        4,
+        3
+      ],
+      [
+        4,
+        2,
+        1,
+        7,
+        0,
+        6,
+        5,
+        3
+      ],
+      [
+        3,
+        2,
+        1,
+        0,
+        7,
+        6,
+        5,
+        4
+      ],
+      [
+        0,
+        2,
+        1,
+        3,
+        7,
+        5,
+        6,
+        4
+      ],
+      [
+        4,
+        3,
+        0,
+        7,
+        6,
+        1,
+        2,
+        5
+      ],
+      [
+        2,
+        3,
+        0,
+        1,
+        6,
+        7,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        6,
+        5
+      ],
+      [
+        1,
+        3,
+        0,
+        2,
+        6,
+        4,
+        7,
+        5
+      ],
+      [
+        2,
+        0,
+        3,
+        1,
+        5,
+        7,
+        4,
+        6
+      ],
+      [
+        1,
+        0,
+        5,
+        4,
+        3,
+        2,
+        7,
+        6
+      ],
+      [
+        1,
+        0,
+        4,
+        5,
+        2,
+        3,
+        7,
+        6
+      ],
+      [
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        7,
+        6
+      ],
+      [
+        6,
+        1,
+        2,
+        5,
+        4,
+        3,
+        0,
+        7
+      ],
+      [
+        0,
+        6,
+        5,
+        3,
+        4,
+        2,
+        1,
+        7
+      ],
+      [
+        3,
+        1,
+        2,
+        0,
+        4,
+        6,
+        5,
+        7
+      ],
+      [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      [
+        0,
+        1,
+        5,
+        4,
+        3,
+        2,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        4,
+        5,
+        2,
+        3,
+        6,
+        7
+      ],
+      [
+        2,
+        1,
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ]
+  },
+  "rust_laver": {
+    "mode": "laver",
+    "projection_tower_n0_to_n7_verified": true,
+    "periods": [
+      {
+        "n": 0,
+        "N": 1,
+        "period_row1": 1
+      },
+      {
+        "n": 1,
+        "N": 2,
+        "period_row1": 1
+      },
+      {
+        "n": 2,
+        "N": 4,
+        "period_row1": 2
+      },
+      {
+        "n": 3,
+        "N": 8,
+        "period_row1": 4
+      },
+      {
+        "n": 4,
+        "N": 16,
+        "period_row1": 4
+      },
+      {
+        "n": 5,
+        "N": 32,
+        "period_row1": 8
+      },
+      {
+        "n": 6,
+        "N": 64,
+        "period_row1": 8
+      },
+      {
+        "n": 7,
+        "N": 128,
+        "period_row1": 8
+      },
+      {
+        "n": 8,
+        "N": 256,
+        "period_row1": 8
+      },
+      {
+        "n": 9,
+        "N": 512,
+        "period_row1": 16
+      },
+      {
+        "n": 10,
+        "N": 1024,
+        "period_row1": 16
+      },
+      {
+        "n": 11,
+        "N": 2048,
+        "period_row1": 16
+      },
+      {
+        "n": 12,
+        "N": 4096,
+        "period_row1": 16
+      },
+      {
+        "n": 13,
+        "N": 8192,
+        "period_row1": 16
+      },
+      {
+        "n": 14,
+        "N": 16384,
+        "period_row1": 16
+      }
+    ]
+  },
+  "rust_simplex": {
+    "mode": "simplex",
+    "tetra2": {
+      "total_labeled": 406,
+      "bijective_labeled": 26,
+      "involutive_total": 22
+    },
+    "pentagon": {
+      "order2_labeled": 24,
+      "order3_semigroups": 113,
+      "order3_labeled": 1115,
+      "order3_non_isomorphic": 198
+    },
+    "ols3": {
+      "total": 72,
+      "braided_ybe": 0,
+      "const_ybe": 0,
+      "pentagon": 0
+    },
+    "ols4": {
+      "total": 6912,
+      "braided_ybe": 24,
+      "const_ybe": 24,
+      "pentagon": 0
+    },
+    "racks": [
+      {
+        "d": 2,
+        "labeled_racks": 2,
+        "labeled_quandles": 1,
+        "labeled_latin_racks": 0,
+        "c2_spectrum": [
+          16
+        ]
+      },
+      {
+        "d": 3,
+        "labeled_racks": 13,
+        "labeled_quandles": 5,
+        "labeled_latin_racks": 1,
+        "c2_spectrum": [
+          27,
+          49,
+          81
+        ]
+      },
+      {
+        "d": 4,
+        "labeled_racks": 114,
+        "labeled_quandles": 36,
+        "labeled_latin_racks": 2,
+        "c2_spectrum": [
+          64,
+          94,
+          128,
+          160,
+          166,
+          184,
+          256
+        ]
+      }
+    ]
+  },
+  "zig_simplex": {
+    "engine": "zig-0.17.1-comptime",
+    "laver_periods_A0_to_A9": [
+      1,
+      1,
+      2,
+      4,
+      4,
+      8,
+      8,
+      8,
+      8,
+      16
+    ],
+    "laver_ld_A0_to_A6_all_true": true,
+    "pentagon_order2": {
+      "labeled": 24,
+      "bijective": 5,
+      "also_const_ybe": 16
+    },
+    "ols4": {
+      "latin_squares": 576,
+      "ols_pairs": 6912,
+      "braided_ybe": 24,
+      "const_ybe": 24,
+      "pentagon": 0
+    }
+  },
+  "python_exact_oracle": {
+    "laver_periods_A0_to_A9": [
+      1,
+      1,
+      2,
+      4,
+      4,
+      8,
+      8,
+      8,
+      8,
+      16
+    ],
+    "q4_entangling_power": "12/25",
+    "frobenius_d4_entangling_power": "3/5",
+    "haar_d4_average": "9/17"
+  }
+}

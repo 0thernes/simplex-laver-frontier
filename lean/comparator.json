@@ -1,0 +1,17 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "Palomar.main_laver_rigidity",
+    "Palomar.main_laver_periods_and_i3",
+    "Palomar.main_simplex_trinity_and_pentagon3",
+    "Palomar.main_quantum_simplex_entanglement",
+    "Palomar.main_ld_atlas_flagship"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

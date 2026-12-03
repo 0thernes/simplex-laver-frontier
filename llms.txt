@@ -1,0 +1,23 @@
+# Simplex-Laver Frontier
+
+> Machine-checked formalization (28,700 Lean 4.35.0 theorems verified across 6 independent kernels) and 6-language bare-metal computational suite unifying Left-Distributive equational logic, Laver table rigidity, the Order-3 Pentagon 4-class erratum, and the Universal Sub-Haar Rack Entanglement Barrier.
+
+Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+Status: Preprint / active research repository (Not peer reviewed)
+License: Apache-2.0 (code), CC-BY-4.0 (paper & docs)
+
+## Key Entry Points
+- [README.md](README.md): Overview, Quickstart, Usage, and verbatim Lean `#print axioms` ledger.
+- [CLAIMS.md](CLAIMS.md): Numbered falsifiable claims ledger with epistemic labels (`kernel-checked`, `certificate-checked`, `numerical_approximation`, `open-conjecture`).
+- [LIMITATIONS.md](LIMITATIONS.md): Explicit scope boundaries (including that Laver's parent `I_3` unbounded-period conjecture remains OPEN in ZFC).
+- [REPLICATION.md](REPLICATION.md): Clean-clone replication protocol and verification commands.
+- [lean/STATEMENT_FIDELITY.md](lean/STATEMENT_FIDELITY.md): Exact theorem-by-theorem mapping between paper statements and Lean 4 declarations.
+- [formalization.yaml](formalization.yaml): Machine-readable Lean 4.35.0 & 6-kernel manifest.
+- [paper/main.tex](paper/main.tex): Publication-grade AMS-LaTeX preprint source (`dist/Donahue_2026_simplex_laver_frontier.pdf`).
+- [docs/site/index.html](docs/site/index.html): Interactive WCAG 2.2 AA Proof Blueprint and 158-law LD-ETP Explorer.
+
+## Four Interlocking Mathematical Chains
+- Chain 1 (`lean/SimplexLaver/LDAtlas/`): Complete Equational Theories Project strictly inside Left-Distributive algebras (`M = 158` laws, `24,806` ordered pairs, `0` unresolved; `5,753` implications, `19,040` finite countermodels, `13` Hall-81 symbolic countermodels).
+- Chain 2 (`lean/SimplexLaver/LaverTower.lean`, `LaverCert9.lean`): Universal `A_n` existence/uniqueness/quotient tower, Power-of-Two Rigidity Theorem, certified OEIS A098820 periods `A_0..A_9`, and biconditional midpoint-trap reduction of Laver's open conjecture.
+- Chain 3 (`lean/SimplexLaver/SimplexTrinity.lean`, `PentagonOrder3.lean`, `PentagonOrder3Cert.lean`): Simplex Trinity biconditionals, 2-color Tetrahedron census (`406/26/22`), and complete refutation-tree proof of `198` non-isomorphic (`1,115` labeled) order-3 Pentagon solutions (certifying a 4-class erratum vs. Mazzotta's cited `202`).
+- Chain 4 (`lean/SimplexLaver/QuantumSimplex.lean`): Universal Sub-Haar Rack Entanglement Barrier (`∀ d ≥ 2`), Universal 2-Unitary Pentagon No-Go, `d = 3` impossibility (`0/72`), `d = 4` classification (`24/6,912`), constructive infinite Frobenius `AME(4, 4^m)` YBE family, and live 858-circuit Moonlab WASM numerical replay.

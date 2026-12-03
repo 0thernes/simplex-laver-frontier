@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+# Informational CI workflow (Build Standard A10, A25, B16, B17, B18, B35).
+# Never blocks merges; report-only linters and security scanners use continue-on-error.
+
+name: CI (Informational)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-and-polyglot:
+    name: Polyglot & Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip && pip install pytest hypothesis pyyaml jsonschema matplotlib numpy
+
+      - name: Build & verify C11/C++20 (Linux with ASan/UBSan + Clang)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p c/bin cpp/bin
+          cc -O2 -std=c11 -Wall -Wextra -Werror -Wpedantic -Wconversion -Wshadow -fsanitize=address,undefined c/simplex_engine.c asm/simplex_kernels.S -o c/bin/simplex_engine
+          ./c/bin/simplex_engine selftest
+          ./c/bin/simplex_engine pentagon
+          c++ -O2 -std=c++20 -Wall -Wextra -Werror -fsanitize=address,undefined cpp/ld_equational_prover.cpp -o cpp/bin/ld_equational_prover
+
+      - name: Build & verify Safe Rust engine
+        working-directory: rust
+        run: |
+          cargo check --all-targets
+          cargo build --release
+          ./target/release/simplex-laver-rust laver
+          ./target/release/simplex-laver-rust simplex
+
+      - name: Run Moonlab WebAssembly 4-qubit & 6-qubit replay
+        run: node scripts/replay_moonlab_wasm.mjs
+
+      - name: Run pytest (oracle, property-based, mutation, hygiene)
+        run: pytest -v
+
+      - name: Verify README verbatim Lean axioms (zero drift)
+        run: python scripts/check_readme_axioms.py
+
+      - name: Run quickstart example
+        run: python examples/quickstart_verify.py
+
+  lean-formal-verification:
+    name: Lean 4.35.0 Build & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build all 56 Lean modules & audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean VerifyAxioms.lean
+
+  static-analysis-report-only:
+    name: Static Analysis & Security (Report-Only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Ruff & mypy (report-only)
+        continue-on-error: true
+        run: |
+          pip install ruff mypy
+          ruff check reference scripts src tests examples
+          mypy --ignore-missing-imports reference scripts examples
+
+      - name: Rust clippy (report-only)
+        continue-on-error: true
+        working-directory: rust
+        run: cargo clippy --all-targets
+
+      - name: Gitleaks secret scan (report-only)
+        continue-on-error: true
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: OSV-Scanner dependency audit (report-only)
+        continue-on-error: true
+        uses: google/osv-scanner-action/osv-scanner-action@v2
+        with:
+          scan-args: --recursive .

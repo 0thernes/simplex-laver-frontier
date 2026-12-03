@@ -1,0 +1,28 @@
+{
+  "title": "The Self-Distributive and Higher-Simplex Frontier: Machine-Checked Equational Atlas, Laver Power-of-Two Rigidity, Order-3 Pentagon Classification, and 2-Unitary Yang-Baxter Gates",
+  "upload_type": "software",
+  "description": "Zero-Mathlib Lean 4.35.0 formalization (28,700 machine-checked theorems verified across 6 independent kernels), bare-metal polyglot compute/prover suite (x86-64 GAS Assembly, ISO C11, C++20, safe Rust, Zig 0.17.1, Python), live Moonlab WebAssembly 4-qubit and 6-qubit circuit replay, and AMS-LaTeX preprint. Not peer reviewed. Prepared with transparent AI assistance.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "Left Self-Distributivity",
+    "Laver Tables",
+    "Yang-Baxter Equation",
+    "Pentagon Equation",
+    "Zamolodchikov Tetrahedron Equation",
+    "2-Unitary Gates",
+    "AME States",
+    "Formal Verification"
+  ],
+  "notes": "Not peer reviewed. AI tools assisted with proof search, code generation, and LaTeX drafting under human mathematical oversight; every theorem is independently verified by 6 Lean 4.35.0 kernels. Laver's I_3 Unbounded-Period Conjecture remains OPEN (exact biconditional reduction proved)."
+}

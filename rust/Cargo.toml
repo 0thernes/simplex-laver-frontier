@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "simplex-laver-rust"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Zero-dependency #![forbid(unsafe_code)] differential oracle, Laver-table engine, and exotic LD-model library generator."
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

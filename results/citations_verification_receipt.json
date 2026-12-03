@@ -1,0 +1,208 @@
+{
+  "status": "PASS",
+  "total_entries": 25,
+  "passed": 25,
+  "failed": 0,
+  "entries": [
+    {
+      "key": "Laver1992",
+      "identifier": "10.1016/0001-8708(92)90016-E",
+      "bib_title": "The left distributive law and the freeness of an algebra of elementary embeddings",
+      "live_title": "The left distributive law and the freeness of an algebra of elementary embeddings",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Laver1995",
+      "identifier": "10.1006/aima.1995.1014",
+      "bib_title": "On the algebra of elementary embeddings of a rank into itself",
+      "live_title": "On the Algebra of Elementary Embeddings of a Rank into Itself",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Dougherty1993",
+      "identifier": "10.1016/0168-0072(93)90012-3",
+      "bib_title": "Critical points in an algebra of elementary embeddings",
+      "live_title": "Critical points in an algebra of elementary embeddings",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "DoughertyJech1997",
+      "identifier": "10.1006/aima.1997.1655",
+      "bib_title": "Finite left-distributive algebras and embedding algebras",
+      "live_title": "Finite Left-Distributive Algebras and Embedding Algebras",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Dehornoy1994",
+      "identifier": "10.2307/2154598",
+      "bib_title": "Braid groups and left distributive operations",
+      "live_title": "Braid Groups and Left Distributive Operations",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Dehornoy2000",
+      "identifier": "10.1007/978-3-0348-8442-6",
+      "bib_title": "Braids and Self-Distributivity",
+      "live_title": "Braids and Self-Distributivity",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Drapal1995",
+      "identifier": "10.1016/0022-4049(94)00142-1",
+      "bib_title": "Persistence of cyclic left distributive algebras",
+      "live_title": "Persistence of cyclic left distributive algebras",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Hall1960",
+      "identifier": "10.1147/rd.45.0460",
+      "bib_title": "Automorphisms of {S}teiner triple systems",
+      "live_title": "Automorphisms of Steiner Triple Systems",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Joyce1982",
+      "identifier": "10.1016/0022-4049(82)90077-9",
+      "bib_title": "A classifying invariant of knots, the knot quandle",
+      "live_title": "A classifying invariant of knots, the knot quandle",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Matveev1984",
+      "identifier": "10.1070/SM1984v047n01ABEH002630",
+      "bib_title": "Distributive groupoids in knot theory",
+      "live_title": "DISTRIBUTIVE GROUPOIDS IN KNOT THEORY",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Drinfeld1992",
+      "identifier": "10.1007/BFb0101175",
+      "bib_title": "On some unsolved problems in quantum group theory",
+      "live_title": "On some unsolved problems in quantum group theory",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "ESS1999",
+      "identifier": "10.1215/S0012-7094-99-10007-X",
+      "bib_title": "Set-theoretical solutions to the quantum {Y}ang--{B}axter equation",
+      "live_title": "Set-theoretical solutions to the quantum Yang-Baxter equation",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "CMM2020",
+      "identifier": "10.1080/00927872.2019.1632331",
+      "bib_title": "Set-theoretical solutions of the pentagon equation on groups",
+      "live_title": "Set-theoretical solutions of the pentagon equation on groups",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "CJK2020",
+      "identifier": "10.1007/s00220-020-03862-6",
+      "bib_title": "Set-theoretic solutions of the pentagon equation",
+      "live_title": "Set-Theoretic Solutions of the Pentagon Equation",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Mazzotta2025",
+      "identifier": "10.46298/cm.12763",
+      "bib_title": "Set-theoretical solutions to the pentagon equation: a survey",
+      "live_title": "Set-theoretical solutions to the pentagon equation: a survey",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Militaru2004",
+      "identifier": "10.1112/S0024610703004897",
+      "bib_title": "Heisenberg double, pentagon equation, structure and classification of finite-dimensional {H}opf algebras",
+      "live_title": "HEISENBERG DOUBLE, PENTAGON EQUATION, STRUCTURE AND CLASSIFICATION OF FINITE-DIMENSIONAL HOPF ALGEBRAS",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "KashaevSergeev1998",
+      "identifier": "10.1007/s002200050391",
+      "bib_title": "On pentagon, ten-term, and tetrahedron relations",
+      "live_title": "On Pentagon, Ten-Term, and Tetrahedron Relations",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Zamolodchikov1981",
+      "identifier": "10.1007/BF01209309",
+      "bib_title": "Tetrahedron equations and the relativistic {$S$}-matrix of straight-strings in {$2+1$}-dimensions",
+      "live_title": "Tetrahedron equations and the relativisticS-matrix of straight-strings in 2+1-Dimensions",
+      "word_overlap": 0.889,
+      "status": "PASS"
+    },
+    {
+      "key": "Sadykov2015",
+      "identifier": "arXiv:1504.03314",
+      "bib_title": "Two-color solutions of set-theoretic tetrahedron equation and their cohomologies",
+      "live_title": "Two-color solutions of set-theoretic tetrahedron equation and their cohomologies",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Zanardi2000",
+      "identifier": "10.1103/PhysRevA.62.030301",
+      "bib_title": "Entangling power of quantum evolutions",
+      "live_title": "Entangling power of quantum evolutions",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Clarisse2005",
+      "identifier": "10.1103/PhysRevA.72.012314",
+      "bib_title": "Entangling power of permutations",
+      "live_title": "Entangling power of permutations",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Goyeneche2015",
+      "identifier": "10.1103/PhysRevA.92.032316",
+      "bib_title": "Absolutely maximally entangled states, combinatorial designs, and multiunitary matrices",
+      "live_title": "Absolutely maximally entangled states, combinatorial designs, and multiunitary matrices",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "Rather2022",
+      "identifier": "10.1103/PhysRevLett.128.080507",
+      "bib_title": "Thirty-six entangled officers of {E}uler: Quantum solution to a classically impossible problem",
+      "live_title": "Thirty-six Entangled Officers of Euler: Quantum Solution to a Classically Impossible Problem",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "ETP2025",
+      "identifier": "arXiv:2512.07087",
+      "bib_title": "The {E}quational {T}heories {P}roject: Advancing collaborative mathematical research at scale",
+      "live_title": "The Equational Theories Project: Advancing Collaborative Mathematical Research at Scale",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    },
+    {
+      "key": "deMouraUllrich2021",
+      "identifier": "10.1007/978-3-030-79876-5_37",
+      "bib_title": "The {L}ean 4 theorem prover and programming language",
+      "live_title": "The Lean 4 Theorem Prover and Programming Language",
+      "word_overlap": 1.0,
+      "status": "PASS"
+    }
+  ]
+}

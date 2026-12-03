@@ -1,0 +1,544 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\setlength{\textwidth}{6.3in}
+\setlength{\textheight}{8.8in}
+\setlength{\oddsidemargin}{0.1in}
+\setlength{\evensidemargin}{0.1in}
+\setlength{\topmargin}{-0.2in}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+% Allow clean monospace line breaking at underscores, slashes, hyphens, and dots
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-\do\/\do\.\do\:\do\!}
+\makeatother
+\DeclareUrlCommand\code{\def\UrlFont{\small\ttfamily\upshape}}
+\DeclareUrlCommand\tagk{\def\UrlFont{\footnotesize\ttfamily\upshape}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\LD}{\mathsf{LD}}
+\newcommand{\YBE}{\mathsf{YBE}}
+\newcommand{\Pent}{\mathsf{Pent}}
+\newcommand{\AME}{\mathrm{AME}}
+\newcommand{\OLS}{\mathrm{OLS}}
+\newcommand{\ep}{e_p}
+\newcommand{\coinc}{\mathrm{coinc}}
+\newcommand{\id}{\mathrm{id}}
+
+\title[The Self-Distributive and Higher-Simplex Frontier]{%
+  The Self-Distributive and Higher-Simplex Frontier:\\
+  A Machine-Checked Equational Atlas, Laver Table Rigidity,\\
+  an Order-3 Pentagon Erratum, and the Sub-Haar Rack Barrier}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\subjclass[2020]{Primary 08B05, 16T25, 20N02; Secondary 03E55, 81P40, 68V20}
+\keywords{Left self-distributivity, equational theories, Laver tables, Yang--Baxter equation, pentagon equation, Zamolodchikov tetrahedron equation, rack entangling power, 2-unitary gates, Lean 4 formal verification}
+
+\date{Version 1.0.0 \quad (\textbf{Preprint --- Not Peer Reviewed})}
+
+\begin{document}
+
+\begin{abstract}
+Left self-distributivity, $x * (y * z) = (x * y) * (x * z)$, links universal algebra, large-cardinal set theory, low-dimensional topology, higher-simplex integrability, and quantum gate theory. We present a unified, machine-checked investigation across four interlocking algebraic frontiers, formalized in zero-Mathlib Lean~4.35.0 ($28{,}700$ theorems across $56$ modules with zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, and axioms strictly within \code{[propext, Classical.choice, Quot.sound]}), independently replayed across six distinct Lean type-checking kernels and differentially cross-checked across six programming languages (x86-64 GAS Assembly, ISO~C11, C++20, safe Rust, Zig~0.17.1, and exact rational Python).
+
+First, inspired by the Equational Theories Project, we completely resolve the universal implication graph of $M = 158$ canonical equational laws strictly inside left-distributive algebras: all $24{,}806$ ordered pairs are settled with zero unresolved cases ($5{,}753$ implications derived from $1{,}699$ C++20-synthesized term-mode rewrite proofs, $19{,}040$ finite countermodels from $42$ exotic left-distributive algebras, and $13$ countermodels from Marshall Hall's symbolic $81$-element commutative non-medial Steiner quasigroup on $\F_3^4$), partitioning the corpus into $113$ equivalence classes and $240$ Hasse cover edges. Second, we formalize from scratch the universal existence, uniqueness, quotient homomorphism tower $\pi_n : A_{n+1} \twoheadrightarrow A_n$, and non-associativity ($n \ge 2$) of all Laver tables $A_n$, prove a \emph{Universal Power-of-Two Rigidity Theorem} characterizing cyclic-shift left-distributive algebras, certify the exact OEIS~A098820 row-$1$ periods of $A_0,\dots,A_9$ via linear-time trie reflection, and establish an exact biconditional midpoint-trap reduction of Laver's unbounded-period conjecture (explicitly noting that the parent large-cardinal $I_3$ conjecture remains \emph{open} in $\mathrm{ZFC}$). Third, we prove exact biconditionals linking the Yang--Baxter, pentagon, and Zamolodchikov tetrahedron equations, census all $8^8$ two-color tetrahedron maps ($406$ labeled, $26$ bijective), and execute a kernel-checked refutation-tree classification of all $3^{18} = 387{,}420{,}489$ order-$3$ maps, proving there are \emph{exactly $198$ non-isomorphic ($1{,}115$ labeled)} set-theoretic pentagon solutions---certifying a four-class erratum against the count $202$ cited in Mazzotta's survey. Fourth, we derive an exact integer collision-energy identity for finite rack Yang--Baxter permutation gates, proving a \emph{Universal Sub-Haar Rack Entanglement Barrier} for all local dimensions $d \ge 2$, a universal $2$-unitary pentagon no-go theorem, exhaustive $d = 3$ $2$-unitary Yang--Baxter impossibility ($0/72$), exact $d = 4$ classification ($24/6{,}912$), and an infinite constructive family of involutive Frobenius $\AME(4, 4^m)$ braided Yang--Baxter gates shattering the rack barrier for every $m \ge 1$, corroborated by $858$ live Moonlab WebAssembly $4$- and $6$-qubit numerical statevector circuits.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Architecture}
+\label{sec:intro}
+
+A single binary identity---left self-distributivity ($\LD$),
+\begin{equation}
+  \label{eq:ld}
+  x * (y * z) \;=\; (x * y) * (x * z),
+\end{equation}
+governs a rigid structural corridor cutting across four domains that are ordinarily studied in isolation:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \emph{Universal equational logic}, where~\eqref{eq:ld} defines shelves, spindles, racks, and quandles~\cite{Joyce1982,Matveev1984,Dehornoy2000} and induces a rich sublattice of equational varieties analogous to the magma implication graph of the Equational Theories Project~\cite{ETP2025};
+  \item \emph{Large-cardinal set theory}, where Laver~\cite{Laver1992,Laver1995} discovered the finite cyclic-shift $\LD$-algebras $A_n$ on $\{1,\dots,2^n\}$ whose row-$1$ period growth is provably unbounded under the rank-into-rank axiom $I_3$, yet remains open in $\mathrm{ZFC}$~\cite{Dougherty1993,DoughertyJech1997,Drapal1995};
+  \item \emph{Higher-simplex integrability}, where~\eqref{eq:ld} is exact algebraic shorthand for set-theoretic solutions of the $2$-simplex Yang--Baxter equation ($\YBE$)~\cite{Drinfeld1992,ESS1999}, sits in sharp structural tension with associativity and the set-theoretic pentagon equation~\cite{Militaru2004,CMM2020,CJK2020,Mazzotta2025}, and generalizes to the $3$-simplex Zamolodchikov tetrahedron equation~\cite{Zamolodchikov1981,KashaevSergeev1998,Sadykov2015};
+  \item \emph{Quantum entanglement theory}, where finite rack $\YBE$ solutions lift to two-qudit unitary permutation gates whose linear-entropy entangling power~\cite{Zanardi2000,Clarisse2005} can be compared directly against both the Haar-random average and maximally entangling $2$-unitary ($\AME(4,d)$) gates constructed from orthogonal Latin squares~\cite{Goyeneche2015,Rather2022}.
+\end{enumerate}
+
+The purpose of this paper is to prove and machine-check a linked chain of theorems spanning all four domains inside a single self-contained Lean~4.35.0 formalization~\cite{deMouraUllrich2021}, without importing Mathlib and without unverified proof gaps. Because independent research combining automated proof synthesis, exhaustive certificate search, and numerical simulation requires strict epistemic boundaries, every claim in this manuscript carries an explicit verification tag:
+\begin{itemize}[leftmargin=1.8em]
+  \item \tagk{kernel-checked}: formally proved in Lean~4.35.0 with zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, and axioms strictly within \code{[propext, Classical.choice, Quot.sound]}, and independently replayed by five external Lean type-checkers (\code{leanchecker}, \code{leanchecker-paranoid}, \code{nanoda_bin}, \code{con-leche}, and \code{con-ron});
+  \item \tagk{certificate-checked}: exhaustively cross-verified bit-for-bit across independent compiled engines (x86-64 GAS Assembly, ISO~C11, C++20, safe Rust, Zig~0.17.1, and an exact rational Python oracle);
+  \item \tagk{numerical_approximation}: evaluated in IEEE-754 float64 quantum statevector simulation via pinned Tsotchke Moonlab WebAssembly binaries; never conflated with symbolic kernel proof;
+  \item \tagk{open-conjecture}: unresolved open mathematical problem; only an exact biconditional reduction is proved (\code{REDUCTION_ONLY}).
+\end{itemize}
+
+\begin{remark}[Peer-review and AI-assistance notice]
+This manuscript is an independent research preprint and has \textbf{not been peer reviewed}. AI coding and proof-engineering assistants were used under human direction during Lean proof drafting, polyglot implementation, typesetting, and audit passes, as disclosed in Section~\ref{sec:governance}. No unverified AI output is relied upon: every theorem is kernel-checked across six independent verifiers, every discrete census is cross-checked across multiple compiled languages, and every bibliographic reference is checked live against Crossref and arXiv APIs.
+\end{remark}
+
+Table~\ref{tab:claims} summarizes the eleven numbered claims established in this work alongside their epistemic tags and primary Lean~4 modules.
+
+\begin{table}[htbp]
+\centering
+\caption{Numbered claims ledger, epistemic status, and primary Lean~4 modules (matching \texttt{CLAIMS.md} and \texttt{lean/STATEMENT\_FIDELITY.md}).}
+\label{tab:claims}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l L l l@{}}
+\toprule
+\textbf{ID} & \textbf{Core Mathematical Result} & \textbf{Status} & \textbf{Lean Module} \\
+\midrule
+C1 & Complete $158$-law $\LD$-ETP atlas: $24{,}806/24{,}806$ pairs resolved ($5{,}753$ imp., $19{,}040$ finite + $13$ Hall-81 cex.; $113$ SCCs, $240$ Hasse edges). & \tagk{kernel-checked} & \code{LDAtlas/*} \\
+C2a & Universal existence, uniqueness, strict climb, top-column absorption, and $\LD$ of $A_n$ for all $n \in \N$. & \tagk{kernel-checked} & \code{LaverTower} \\
+C2b & Surjective projection tower $\pi_n : A_{n+1} \twoheadrightarrow A_n$ ($\forall n$) and universal non-associativity ($\forall n \ge 2$). & \tagk{kernel-checked} & \code{LaverTower} \\
+C2c & Universal Power-of-Two Rigidity: $\exists$ cyclic-shift $\LD$ on $\{1,\dots,m\} \iff \exists n,\; m = 2^n$. & \tagk{kernel-checked} & \code{LaverTower} \\
+C2d & Certified OEIS~A098820 periods $p(A_0),\dots,p(A_9) = 1,1,2,4,4,8,8,8,8,16$ ($A_{10}\dots A_{14} = 16$ via C11/Rust). & \tagk{kernel} ($n \le 9$) & \code{LaverCert9} \\
+C2e & Unconditional doubling dichotomy and exact reduction $\mathrm{LaverPeriodConjecture} \iff H_{\mathrm{MidTrap}}$ ($I_3$ remains open). & \tagk{kernel} / \tagk{open} & \code{LaverTower} \\
+C3a & Higher-Simplex Trinity biconditionals, Toffoli/Heisenberg $3$-simplex families, $26$ bijective ($406$ total) $2$-color tetrahedron maps. & \tagk{kernel} / \tagk{cert} & \code{SimplexTrinity} \\
+C3b & Exhaustive order-$3$ pentagon census over all $3^{18}$ maps: exactly $198$ non-iso ($1{,}115$ labeled), certifying a $4$-class erratum vs.\ $202$. & \tagk{kernel-checked} & \code{PentagonOrder3*} \\
+C4a & Exact rack collision-energy formula, double rigidity, and Universal Sub-Haar Rack Entanglement Barrier ($\forall d \ge 2$). & \tagk{kernel-checked} & \code{QuantumSimplex} \\
+C4b & Universal $2$-unitary pentagon no-go ($\forall |\alpha| \ge 2$), $d=3$ YBE impossibility ($0/72$), and $d=4$ exact census ($24/6{,}912$). & \tagk{kernel} / \tagk{cert} & \code{QuantumSimplex} \\
+C4c & Infinite constructive Frobenius $\AME(4, 4^m)$ involutive braided YBE family ($\forall m \ge 1$) + $858$-circuit Moonlab WASM replay. & \tagk{kernel} / \tagk{num} & \code{QuantumSimplex} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+% ============================================================================
+\section{Chain 1: Complete Equational Implication Atlas Inside \texorpdfstring{$\LD$}{LD}-Algebras}
+\label{sec:ld-atlas}
+
+Inspired by the collaborative Equational Theories Project for unrestricted magmas~\cite{ETP2025}, we investigate equational implication strictly within the variety of left-distributive algebras.
+
+\begin{definition}[Universal $\LD$-implication]
+Let $L_1, L_2$ be equational laws in the signature of a single binary operation $*$. We say that $L_1$ \emph{universally implies $L_2$ modulo $\LD$}, written $L_1 \Rightarrow_{\LD} L_2$ (\code{ImpliesLD L1 L2}), if for \emph{every} type $\alpha$ (finite or infinite) and every binary operation $* : \alpha \to \alpha \to \alpha$,
+\[
+  \mathrm{IsLD}(\alpha, *) \;\wedge\; L_1(\alpha, *) \;\Longrightarrow\; L_2(\alpha, *).
+\]
+Its negation, $L_1 \not\Rightarrow_{\LD} L_2$ (\code{NotImpliesLD L1 L2}), is witnessed by exhibiting a concrete carrier $\alpha$ and operation $*$ satisfying $\mathrm{IsLD}(\alpha, *)$ and $L_1(\alpha, *)$ while violating $L_2(\alpha, *)$.
+\end{definition}
+
+We assemble a curated corpus of $M = 158$ canonical equational laws (\code{Law_0} through \code{Law_157}) encompassing:
+\begin{itemize}[leftmargin=1.8em]
+  \item Classical structural varieties: $\LD$ baseline (\code{Law_0}), trivial collapse (\code{Law_1}), idempotency / spindles (\code{Law_2}), involutive keis (\code{Law_3}), right-distributivity / bi-distributivity (\code{Law_4}), associativity (\code{Law_5}), commutativity (\code{Law_6}), mediality / entropic law $(x*y)*(z*w) = (x*z)*(y*w)$ (\code{Law_7}), projection shelves (\code{Law_8}, \code{Law_9}), constant and $1$-/$2$-reductive shelves (\code{Law_10}--\code{Law_14}), and left-permutability / abelian racks $x*(y*z) = y*(x*z)$ (\code{Law_23});
+  \item Left-action periodicity and Laver-table pre-periodicity hierarchies: $L_x^{m+p}(y) = L_x^m(y)$ for $0 \le m \le 5$ and $1 \le p \le 8$, diagonal orbits $L_x^{m+p}(x) = L_x^m(x)$, right-action orbits, and product-action orbits (\code{Law_15}--\code{Law_88});
+  \item Quadratic, mixed-reductive, and medial-twist identities (\code{Law_89}--\code{Law_157}).
+\end{itemize}
+
+\begin{theorem}[Complete $158$-Law $\LD$-ETP Resolution; Claim~C1, \tagk{kernel-checked}]
+\label{thm:ld-atlas}
+Across all $158 \times 157 = 24{,}806$ ordered pairs $(i, j)$ with $i \neq j$ in our corpus, every pair is formally resolved in Lean~4.35.0 with zero unresolved pairs and strictly within the axiom subset \code{[propext]}:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Equational implications ($5{,}753$ pairs):} Proved universally over all types $\alpha$ by transitive composition of $1{,}699$ pure term-mode equational rewrite proofs (\code{LDAtlas/Direct00..03.lean}) synthesized by a bidirectional C++20 equational prover (\code{cpp/ld_equational_prover.cpp}).
+  \item \textbf{Finite exotic countermodels ($19{,}040$ pairs):} Refuted using a minimal separating set of $42$ finite left-distributive algebras (selected from a $292$-model library including Laver tables $A_1, A_2, A_3$, dihedral keis, affine quandles, and non-idempotent shelves; $5{,}056$ pairs are separated by Laver tables alone), certified in \code{LDAtlas/Models.lean} and \code{ModelsCerts0..3.lean}.
+  \item \textbf{Marshall Hall $81$-element symbolic countermodels ($13$ pairs):} The remaining $13$ ordered pairs---chiefly separating commutativity (\code{Law_6}) and right-distributivity (\code{Law_4}) from mediality (\code{Law_7}) and alternate mediality (\code{Law_130})---cannot be separated by any commutative distributive Steiner quasigroup of order $< 81$~\cite{Hall1960}. We construct Marshall Hall's $81$-element commutative idempotent involutive bi-distributive non-medial quasigroup symbolically on $\F_3^4$ (\code{LDAtlas/Hall81.lean}), proving all $38$ structural lemmas without enumerating $81^3$ triples.
+  \item \textbf{Quotient poset structure:} The implication preorder collapses into exactly $113$ strongly connected equivalence classes linked by $240$ Hasse cover edges.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Kernel-caught non-implications]
+Formal verification caught two subtle counterexamples that contradict naive intuition from associative or medial shelves: inside $\LD$-algebras, neither associativity (\code{Law_5}) nor left-permutability (\code{Law_23}) implies mediality (\code{Law_7}). Both \code{NotImpliesLD Law_5 Law_7} and \code{NotImpliesLD Law_23 Law_7} are explicitly certified in \code{Challenge.lean} and \code{LDAtlas}. Conversely, every finite left-periodicity law is refuted inside $\LD$ by the infinite shift rack $(\N, (x,y) \mapsto y+1)$ (\code{adversarial_infinite_ld_refutes_all_finite_periods}), proving that no finite-model assumption leaks into our implication theorems.
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_ld_etp_atlas.pdf}
+  \caption{Chain~1: The $158 \times 158$ Left-Distributive Equational Theories Project implication atlas ($24{,}806$ ordered pairs, $0$ unresolved; $113$ SCCs, $240$ Hasse cover edges). Panel~(a) displays the full matrix sorted by deductive strength ($5{,}753$ universal implications, $19{,}040$ finite countermodels, and $13$ Marshall Hall-$81$ separations). Panel~(b) shows the minimal witness order spectrum across the $42$ finite separating $\LD$-algebras ($|X| \in \{2,\dots,8\}$) and Marshall Hall's $81$-element quasigroup.}
+  \label{fig:ld-atlas}
+\end{figure}
+\FloatBarrier
+
+% ============================================================================
+\section{Chain 2: Universal Laver Table Tower, Rigidity, and the Midpoint-Trap Reduction}
+\label{sec:laver}
+
+Laver~\cite{Laver1992,Laver1995} introduced the finite left-distributive tables $A_n$ as finite quotients of the monogenic free left-distributive algebra generated by an elementary embedding $j : V_\lambda \to V_\lambda$. We give a completely self-contained, zero-Mathlib formalization of the entire infinite family $\{A_n\}_{n \in \N}$ and its algebraic rigidity.
+
+\begin{definition}[Cyclic-shift left-distributive algebra]
+For an integer $m \ge 1$, a binary operation $* : \N \to \N \to \N$ defines a \emph{cyclic-shift $\LD$-algebra of order $m$}, written $\mathrm{IsCyclicShiftLD}(m, *)$, if for all $a, b, c \in \{1, \dots, m\}$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item $1 \le a * b \le m$ (closure on $\{1,\dots,m\}$);
+  \item $a * 1 = a + 1$ whenever $a < m$, and $m * b = b$ (cyclic shift and top-row identity);
+  \item $a * (b * c) = (a * b) * (a * c)$ (left self-distributivity).
+\end{enumerate}
+\end{definition}
+
+Defining $\mathrm{laverOp}(n, a, b)$ by downward recursion on $a$ from $2^n$ down to $1$ and upward recursion on $b$ (with base $a * 1 = a + 1$ for $a < 2^n$, top row $2^n * b = b$, and step $a * (b + 1) = (a * b) * (a * 1)$), we prove unconditionally over all $n \in \N$:
+
+\begin{theorem}[Universal Laver Tower and Non-Associativity; Claims~C2a--C2b, \tagk{kernel-checked}]
+\label{thm:laver-tower}
+For every $n \in \N$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Existence and uniqueness:} $\mathrm{laverOp}(n)$ satisfies $\mathrm{IsCyclicShiftLD}(2^n, \mathrm{laverOp}(n))$, is the unique operation on $\{1,\dots,2^n\}$ doing so (\code{cyclic_unique}), climbs strictly before reaching $2^n$, and absorbs the top column: $a * 2^n = 2^n$ for all $1 \le a \le 2^n$.
+  \item \textbf{Quotient homomorphism tower:} Define $\pi_n(x) = ((x - 1) \bmod 2^n) + 1$. Then $\pi_n : A_{n+1} \twoheadrightarrow A_n$ is a surjective $\LD$-homomorphism:
+  \[
+    \pi_n\bigl(\mathrm{laverOp}(n{+}1, a, b)\bigr) \;=\; \mathrm{laverOp}\bigl(n, \pi_n(a), \pi_n(b)\bigr)
+  \]
+  for all $1 \le a \le 2^{n+1}$ and $b \ge 1$ (\code{laverOp_projection_hom}).
+  \item \textbf{Universal non-associativity:} For every $n \ge 2$, $A_n$ violates associativity at $(1, 1, 1)$: iterating the canonical quotient homomorphism $\pi : A_n \twoheadrightarrow A_2$ sends $(1 *_n 1) *_n 1$ to $(1 *_2 1) *_2 1 = 2 *_2 1 = 3$, whereas it sends $1 *_n (1 *_n 1)$ to $1 *_2 (1 *_2 1) = 1 *_2 2 = 4$ (\code{laverOp_not_assoc_all_ge2}). Consequently, every $A_n$ ($n \ge 2$) induces a set-theoretic Yang--Baxter solution while obstructing the shelf-pentagon equation (Section~\ref{sec:simplex}).
+\end{enumerate}
+\end{theorem}
+
+Extending classical structural results of Laver~\cite{Laver1992}, Dehornoy~\cite{Dehornoy1994,Dehornoy2000}, and Dr\'apal~\cite{Drapal1995}, we prove the exact arithmetic obstruction governing all finite cyclic-shift $\LD$-algebras:
+
+\begin{theorem}[Universal Power-of-Two Rigidity; Claim~C2c, \tagk{kernel-checked}]
+\label{thm:pow2-rigidity}
+For every integer $m \ge 1$,
+\[
+  \bigl(\exists *,\; \mathrm{IsCyclicShiftLD}(m, *)\bigr) \;\Longleftrightarrow\; \bigl(\exists n \in \N,\; m = 2^n\bigr).
+\]
+\end{theorem}
+
+\begin{proof}[Proof idea (formalized in \texttt{LaverTower.cyclic\_shift\_ld\_iff\_pow2})]
+Sufficiency ($\Leftarrow$) is Theorem~\ref{thm:laver-tower}(1). For necessity ($\Rightarrow$), assume $\mathrm{IsCyclicShiftLD}(m, *)$ with $m \ge 2$. By downward induction, every row $a \in \{1,\dots,m\}$ is purely periodic with minimal period $p(a) = \min\{k \ge 1 : a * k = m\}$, and $\LD$ forces $p(a) \mid p(b)$ whenever $b \le a$. In particular, for $a = m - 1$ we have $(m-1)*1 = m$, so $p(m-1) = 1$; more generally, the period-doubling bound forces $p(a) \in \{p(a{+}1), 2p(a{+}1)\}$ across every downward step, whence every row period is a power of two. Meanwhile, strict climb on row~$1$ implies that the image $\{1 * b : 1 \le b \le p(1)\}$ induces an order-$2$ periodicity quotient splitting $m$ into equal blocks, yielding $m = 2 \cdot k$ with a smaller cyclic-shift $\LD$ structure on $\{1,\dots,k\}$; strong induction on $m$ forces $m = 2^n$.
+\end{proof}
+
+Direct recursive evaluation of $\mathrm{laverOp}(n)$ inside a type-theoretic kernel exhibits exponential branching for $n \ge 5$. To certify exact row-$1$ periods directly for canonical $\mathrm{laverRow1Period}(n)$ up to $n = 9$ ($N = 512$), we build a sound linear-time \code{RowTrie} certificate verifier (\code{checkLaverCert_sound}) coupled with a sub-block embedding theorem (\code{laverRow1Period_of_cert_subblock}).
+
+\begin{theorem}[OEIS~A098820 Periods and Midpoint-Trap Reduction; C2d--C2e]
+\label{thm:laver-periods}
+Let $p_n := \mathrm{laverRow1Period}(n)$ denote the minimal period of row~$1$ in $A_n$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Certified periods (\tagk{kernel-checked}):} Verifying all $511$ non-trivial rows ($6{,}479$ entries) of $A_9$ inside Lean~4 proves directly for canonical $\mathrm{laverRow1Period}$ that
+  \[
+    (p_0, p_1, p_2, p_3, p_4, p_5, p_6, p_7, p_8, p_9) \;=\; (1, 1, 2, 4, 4, 8, 8, 8, 8, 16),
+  \]
+  matching OEIS~A098820 (\code{LaverCert9.laver_exact_periods_A0_to_A9}). Independent C11 and safe Rust engines additionally verify $p_{10} = p_{11} = p_{12} = p_{13} = p_{14} = 16$ (\tagk{certificate-checked}).
+  \item \textbf{Unconditional dichotomy (\tagk{kernel-checked}):} For every $n \in \N$, $p_n$ is a power of two, $p_n \le p_{n+1}$, and $p_{n+1} \in \{p_n, 2p_n\}$. Moreover, $p_{n+1} = 2p_n$ holds if and only if the \emph{midpoint trap} fires at level $n$:
+  \[
+    p_{n+1} = 2p_n \;\Longleftrightarrow\; \mathrm{laverOp}(n{+}1, 1, p_n) = 2^n.
+  \]
+  All four finite jump levels within $A_9$ ($n \in \{1, 2, 4, 8\}$, jumping at $A_2, A_3, A_5, A_9$) are explicitly certified in \code{laver_midpoint_trap_witnesses}.
+  \item \textbf{Exact biconditional reduction (\tagk{kernel-checked}; parent \tagk{open-conjecture}):} Define
+  \[
+    \mathrm{LaverPeriodConjecture} \;:\Longleftrightarrow\; \forall k \in \N,\;\exists n \in \N,\; 2^k \le p_n,
+  \]
+  and $H_{\mathrm{MidTrap}} :\Longleftrightarrow \forall N \in \N,\;\exists n \ge N,\; \mathrm{laverOp}(n{+}1, 1, p_n) = 2^n$. Then unconditionally in Lean~4 (\code{laver_unbounded_period_iff_midpoint_traps}),
+  \[
+    \mathrm{LaverPeriodConjecture} \;\Longleftrightarrow\; H_{\mathrm{MidTrap}}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest epistemic status of Laver's conjecture]
+Laver~\cite{Laver1995} proved the unbounded-period conjecture under the large-cardinal axiom $I_3$, and Dougherty~\cite{Dougherty1993} showed that the threshold $n$ where $p_n = 32$ exceeds the Ackermannian bound $A(9, A(8, A(8, 254)))$. Determining whether the conjecture (equivalently $H_{\mathrm{MidTrap}}$) is provable in $\mathrm{ZFC}$ remains \textbf{open}. Theorem~\ref{thm:laver-periods}(3) establishes an exact formal equivalence (\code{REDUCTION_ONLY}), not a resolution of the open conjecture.
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_laver_tower_rigidity.pdf}
+  \caption{Chain~2: Laver table rigidity and row-period structure. Panel~(a) plots the certified OEIS~A098820 row-$1$ period staircase across $A_0,\dots,A_{14}$ (Lean-certified through $A_9$, C11/Rust through $A_{14}$), marking the four midpoint-trap doublings at $A_2, A_3, A_5, A_9$. Panel~(b) shows the full $511$-row period spectrum of $A_9$ ($p \in \{1, 2, 4, 8, 16\}$ plus $31$ dyadic spike rows in $\{32, 64, 128, 256\}$).}
+  \label{fig:laver-tower}
+\end{figure}
+\FloatBarrier
+
+% ============================================================================
+\section{Chain 3: The Higher-Simplex Trinity and the Order-3 Pentagon Erratum}
+\label{sec:simplex}
+
+Following Drinfeld~\cite{Drinfeld1992}, Etingof--Schedler--Soloviev~\cite{ESS1999}, Kashaev--Sergeev~\cite{KashaevSergeev1998}, Militaru~\cite{Militaru2004}, and Catino--Mazzotta--Miccoli~\cite{CMM2020}, we study set-theoretic solutions $s : X \times X \to X \times X$ of the $2$-simplex Yang--Baxter equations and the pentagon equation, together with $3$-simplex maps $T : X^3 \to X^3$ solving the Zamolodchikov tetrahedron equation~\cite{Zamolodchikov1981}. Write $s(x, y) = (f(x,y), g(x,y))$ and denote by $s_{ij} : X^3 \to X^3$ the action of $s$ on coordinates $(i, j)$.
+
+\begin{definition}[Simplex equations]
+A map $s : X^2 \to X^2$ solves:
+\begin{itemize}[leftmargin=1.8em]
+  \item the \emph{constant Yang--Baxter equation} ($\mathrm{ConstYBE}$) if $s_{12} s_{13} s_{23} = s_{23} s_{13} s_{12}$;
+  \item the \emph{braided Yang--Baxter equation} ($\mathrm{BraidedYBE}$) if $s_{12} s_{23} s_{12} = s_{23} s_{12} s_{23}$;
+  \item the \emph{pentagon equation} ($\mathrm{CMMPentagon}$, matching~\cite{CMM2020,Mazzotta2025}) if $s_{23} s_{13} s_{12} = s_{12} s_{23}$.
+\end{itemize}
+Two maps $s, t : X^2 \to X^2$ are \emph{isomorphic} if there exists a bijection $\psi : X \to X$ such that $(\psi \times \psi) \circ s = t \circ (\psi \times \psi)$. A map $T : X^3 \to X^3$ solves the \emph{Zamolodchikov tetrahedron equation} on $X^6$ if $T_{123} T_{145} T_{246} T_{356} = T_{356} T_{246} T_{145} T_{123}$.
+\end{definition}
+
+\begin{theorem}[Higher-Simplex Trinity and $3$-Simplex Families; Claim~C3a]
+\label{thm:simplex-trinity}
+Over an arbitrary type $\alpha$, associate to any binary operation $* : \alpha^2 \to \alpha$ the shelf maps $R_*^{\mathrm{const}}(x,y) = (x, x*y)$, $R_*^{\mathrm{braid}}(x,y) = (x*y, x)$, and $P_*(x,y) = (x*y, y)$. Then (\tagk{kernel-checked} in \code{SimplexTrinity.lean}):
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item $\mathrm{ConstYBE}(R_*^{\mathrm{const}}) \iff \mathrm{IsLD}(*) \iff \mathrm{BraidedYBE}(R_*^{\mathrm{braid}})$ (zero axioms).
+  \item $\mathrm{Pentagon}(P_*) \iff \mathrm{IsAssoc}(*)$, and hence $\mathrm{YBE} \cap \mathrm{Pentagon} \iff \mathrm{Assoc} \cap \LD$ (zero axioms).
+  \item \textbf{General CMM characterization:} Writing $s(x, y) = (x \cdot y,\; \theta_x(y))$, $s$ solves $s_{23} s_{13} s_{12} = s_{12} s_{23}$ if and only if $(X, \cdot)$ is a semigroup ($\forall x,y,z,\; (x \cdot y) \cdot z = x \cdot (y \cdot z)$) and the family $\{\theta_x\}_{x \in X}$ satisfies $\theta_x(y) \cdot \theta_{x \cdot y}(z) = \theta_x(y \cdot z)$ and $\theta_{\theta_x(y)}(\theta_{x \cdot y}(z)) = \theta_y(z)$ (\code{cmm_pentagon_three_axiom_equiv}, zero axioms).
+  \item \textbf{Order-$2$ pentagon exact census:} Among all $2^8 = 256$ maps on $\mathrm{Fin}\,2 \times \mathrm{Fin}\,2$, exactly $24$ labeled ($13$ non-isomorphic) solve the pentagon equation, of which $5$ are bijective ($3$ non-iso), $5$ are involutive, and $16$ simultaneously solve $\mathrm{ConstYBE}$ (\code{pentagon_order2_exact_counts}).
+  \item \textbf{$3$-Simplex tetrahedron families:} For every $m \in \N$, both the multi-qubit Toffoli map on $(\F_2^m)^3$ and the integer Heisenberg map on $\Z^3$,
+  \[
+    T_{\mathrm{Toff}}^{(m)}(a, b, c) = \bigl(a,\; b \oplus (a \wedge c),\; c\bigr), \qquad
+    T_{\mathrm{Heis}}(a, b, c) = (a,\; b + ac,\; c),
+  \]
+  solve the Zamolodchikov tetrahedron equation. On $\{0,1\}^3$, all $26$ bijective $2$-color tetrahedron maps ($22$ involutive and $4$ non-involutive) are kernel-checked in \code{SimplexTrinity.lean}, and our exhaustive $8^8 = 16{,}777{,}216$ ASM/C11/Rust census (\tagk{certificate-checked}) yields $406$ labeled ($227$ non-isomorphic) solutions, corroborating Sadykov~\cite{Sadykov2015}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Complete Order-3 Pentagon Classification and Four-Class Erratum}
+
+In Section~1 of her survey~\cite{Mazzotta2025} (citing Appendix~B of her 2020 doctoral dissertation), Mazzotta states that there are $202$ non-isomorphic set-theoretic solutions of the pentagon equation $s_{23} s_{13} s_{12} = s_{12} s_{23}$ on a set of cardinality~$3$. Because the naive search space has size $3^{18} = 387{,}420{,}489$, direct enumeration inside a proof assistant is intractable without algebraic decomposition.
+
+Using Theorem~\ref{thm:simplex-trinity}(3), every order-$3$ pentagon solution splits into an order-$3$ semigroup $(X, \cdot)$ (there are $113$ labeled semigroups on $\{0,1,2\}$, falling into $24$ $S_3$-isomorphism classes) together with a compatible triple of maps $\theta = (\theta_0, \theta_1, \theta_2) \in \{0,1,2\}^9$ ($19{,}683$ candidates per semigroup). To certify \emph{both} exact completeness (no missing class) and exact soundness (every class is valid and distinct) inside Lean~4.35.0 without \code{native_decide}, we design two compact, kernel-verified refutation trees:
+\begin{itemize}[leftmargin=1.8em]
+  \item An \code{AssocTree} of $1{,}231$ decision nodes partitioning all $3^9 = 19{,}683$ binary operations on $\mathrm{Fin}\,3$: each internal node branches on one table entry $(x, y) \in \mathrm{Fin}\,3^2$, each pruning leaf exhibits a concrete non-associative triple $(a, b, c)$ with $(a \cdot b) \cdot c \neq a \cdot (b \cdot c)$, and each accepting leaf lies in the $113$-element semigroup list (and its $24$ canonical $S_3$-orbit representatives).
+  \item Twenty-four \code{ThetaTree} certificates totaling $5{,}913$ nodes: for each canonical semigroup representative $m \in \{1,\dots,24\}$, every internal node branches on $\theta_x(y)$, every pruning leaf exhibits a concrete triple $(a, b, c)$ violating one of the two CMM $\theta$-axioms, and every accepting leaf belongs to the canonical representative list \code{pentagon198List} (up to $S_3$-conjugation).
+\end{itemize}
+
+\begin{theorem}[Complete Order-$3$ Pentagon Classification and Erratum to Mazzotta; Claim~C3b, \tagk{kernel-checked}]
+\label{thm:pentagon3}
+Across all $3^{18} = 387{,}420{,}489$ maps $s : \mathrm{Fin}\,3 \times \mathrm{Fin}\,3 \to \mathrm{Fin}\,3 \times \mathrm{Fin}\,3$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Exhaustive completeness (upper bound):} Every map $s$ satisfying $s_{23} s_{13} s_{12} = s_{12} s_{23}$ is $S_3$-isomorphic to a member of the explicit $198$-element list \code{pentagon198List} (\code{pentagon_order3_exhaustive_completeness}).
+  \item \textbf{Validity and pairwise distinctness (lower bound):} Every element of \code{pentagon198List} satisfies $s_{23} s_{13} s_{12} = s_{12} s_{23}$, is the unique lexicographic minimum of its $S_3$-conjugacy orbit, and the list is strictly sorted (\code{pentagon_order3_all_198_valid_canonical_sorted}).
+  \item \textbf{Exact Burnside orbit tally:} Counting $S_3$-conjugacy fixed points across all $198$ orbits gives
+  \[
+    |\mathrm{Fix}(e)| = 1{,}115, \qquad |\mathrm{Fix}(\tau)| = 23 \;\text{ (each transposition }\tau\text{)}, \qquad |\mathrm{Fix}(\sigma)| = 2 \;\text{ (each }3\text{-cycle }\sigma\text{)},
+  \]
+  confirming via Burnside's lemma (\code{pentagon_order3_burnside_counts}) that
+  \[
+    \frac{1{,}115 + 3 \cdot 23 + 2 \cdot 2}{6} \;=\; \frac{1{,}188}{6} \;=\; 198.
+  \]
+  \item \textbf{Published four-class erratum:} The true number of non-isomorphic order-$3$ set-theoretic pentagon solutions is \textbf{$198$} ($1{,}115$ labeled), certifying a four-class erratum against the count $202$ cited in Mazzotta~\cite{Mazzotta2025} (Section~1).
+  \item \textbf{Exact subclass spectrum:} Table~\ref{tab:pentagon3} gives the kernel-certified non-isomorphic and labeled counts for every major subclass (\code{pentagon_order3_subclass_counts}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Kernel-checked order-$3$ pentagon solution spectrum across all $3^{18} = 387{,}420{,}489$ maps ($113$ labeled semigroups in $24$ $S_3$-classes). Notice the strict separation between braided YBE ($83/449$) and constant YBE ($63/335$) caught by the Lean~4 kernel.}
+\label{tab:pentagon3}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L r r l@{}}
+\toprule
+\textbf{Order-$3$ Pentagon Subclass} & \textbf{Non-Iso ($S_3$)} & \textbf{Labeled} & \textbf{Verification} \\
+\midrule
+All pentagon solutions ($s_{23} s_{13} s_{12} = s_{12} s_{23}$) & \textbf{198} & \textbf{1,115} & Lean~4 (6 kernels) + C11 + Rust \\
+Also braided YBE ($s_{12} s_{23} s_{12} = s_{23} s_{12} s_{23}$) & 83 & 449 & Lean~4 (6 kernels) \\
+Also constant YBE ($s_{12} s_{13} s_{23} = s_{23} s_{13} s_{12}$) & 63 & 335 & Lean~4 (6 kernels) + C11 \\
+Idempotent ($s(x, x) = (x, x)$) & 71 & 380 & Lean~4 (6 kernels) + C11 \\
+Bijective ($s \in \mathrm{Sym}(\mathrm{Fin}\,3^2)$) & 3 & 7 & Lean~4 (6 kernels) + C11 \\
+Involutive ($s^2 = \id$) & 1 & 1 & Lean~4 (6 kernels) + C11 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_pentagon_order3_erratum.pdf}
+  \caption{Chain~3: Order-$3$ pentagon classification and four-class erratum. Panel~(a) displays the complete non-isomorphic and labeled subclass spectrum certified in \texttt{PentagonOrder3Cert.lean} (log scale). Panel~(b) contrasts our kernel-checked Burnside count of $198$ non-isomorphic classes ($1{,}115$ labeled) against the $202$ classes cited in Mazzotta~\cite{Mazzotta2025} ($\Delta = -4$).}
+  \label{fig:pentagon3}
+\end{figure}
+\FloatBarrier
+
+% ============================================================================
+\section{Chain 4: The Sub-Haar Rack Entanglement Barrier and Frobenius \texorpdfstring{$\AME(4, 4^m)$}{AME(4, 4\textasciicircum m)} Gates}
+\label{sec:quantum}
+
+Every bijective set-theoretic solution $R : \{0,\dots,d-1\}^2 \to \{0,\dots,d-1\}^2$ defines a unitary permutation gate $U_R \in U(d^2)$ acting on computational basis states by $U_R |x, y\rangle = |f(x,y), g(x,y)\rangle$. Following Zanardi--Zalka--Faoro~\cite{Zanardi2000} and Clarisse--Ghosh--Severini--Sudbery~\cite{Clarisse2005}, the linear-entropy \emph{entangling power} $\ep(U)$ of a two-qudit gate $U \in U(d^2)$ is the average linear entropy $1 - \mathrm{Tr}(\rho_A^2)$ of $U(|\psi_1\rangle \otimes |\psi_2\rangle)$ over Haar-random product states $|\psi_1\rangle \otimes |\psi_2\rangle \in \C^d \otimes \C^d$:
+\begin{equation}
+  \label{eq:zanardi-perm}
+  \ep(U_R) \;=\; 1 - \frac{c_0(R) + c_1(R) + c_2(R) + c_3(R)}{d^2 (d+1)^2},
+\end{equation}
+where for $R(a,b) = (f(a,b), g(a,b))$ we set $c_0 = |\{(a,b,c,e) : f(a,b) = f(c,e)\}|$, $c_3 = |\{(a,b,c,e) : g(a,b) = g(c,e)\}|$,
+\begin{align*}
+  c_1 &= \bigl|\{(a,b,c,e) : (f(a,e), g(c,b), f(c,b), g(a,e)) = (f(a,b), g(a,b), f(c,e), g(c,e))\}\bigr|, \\
+  c_2 &= \bigl|\{(a,b,c,e) : (f(c,b), g(a,e), f(a,e), g(c,b)) = (f(a,b), g(a,b), f(c,e), g(c,e))\}\bigr|.
+\end{align*}
+For comparison, the Haar-random average over $U(d^2)$ is~\cite{Zanardi2000}
+\begin{equation}
+  \label{eq:haar-avg}
+  \ep(\mathrm{Haar}_d) \;=\; \frac{(d-1)^2}{d^2 + 1},
+\end{equation}
+while a \emph{$2$-unitary} permutation gate---equivalently, a pair of orthogonal Latin squares $\OLS(d)$, corresponding to an $\AME(4, d)$ state~\cite{Goyeneche2015,Rather2022}---satisfies $c_0 = c_3 = d^3$ and $c_1 = c_2 = d^2$, attaining the absolute permutation ceiling
+\begin{equation}
+  \label{eq:ame-ceiling}
+  \ep(U_{\OLS(d)}) \;=\; 1 - \frac{2d^3 + 2d^2}{d^2(d+1)^2} \;=\; \frac{d-1}{d+1}.
+\end{equation}
+
+\subsection{Exact Collision-Energy Identity and the Universal Sub-Haar Rack Barrier}
+
+Let $(X, *)$ be a finite \emph{rack} of order $d = |X|$ (i.e., an $\LD$-algebra whose left translations $L_a(b) = a * b$ are all bijective), with braided $\YBE$ gate $R_*(a, b) = (a * b, a)$. Define the row-coincidence counts and \emph{collision energy}
+\[
+  \coinc(a, c) \;:=\; \bigl|\{b \in X : a * b = c * b\}\bigr|, \qquad
+  E(*) \;:=\; \sum_{a, c \in X} \coinc(a, c)^2.
+\]
+Because each $L_a$ is bijective and $g(a, b) = a$, direct evaluation in~\eqref{eq:zanardi-perm} yields $c_0 = d^3$, $c_3 = d^3$, $c_1 = d^2$ (forcing $c = a$ and $e = b$), and $c_2 = \sum_{a, c} \coinc(a, c)^2 = E(*)$. The $2d^3 + d^2$ terms cancel identically in $d^2(d+1)^2 = d^4 + 2d^3 + d^2$, yielding the exact rational formula
+\begin{equation}
+  \label{eq:rack-ep}
+  \ep(U_{R_*}) \;=\; \frac{d^4 - E(*)}{d^2 (d+1)^2}.
+\end{equation}
+
+\begin{theorem}[Double Rigidity and Universal Sub-Haar Rack Entanglement Barrier; Claim~C4a, \tagk{kernel-checked}]
+\label{thm:sub-haar-barrier}
+Let $(X, *)$ be any finite rack of order $d \ge 2$ on $\mathrm{Fin}\,d$. Then (strictly within \code{[propext, Quot.sound]} in \code{QuantumSimplex.lean}):
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Universal collision-energy bounds:} $d^3 \le E(*) \le d^4$, whence $0 \le \ep(U_{R_*}) \le \frac{d(d-1)}{(d+1)^2}$.
+  \item \textbf{Double rigidity:} $\ep(U_{R_*}) = 0 \iff E(*) = d^4 \iff (*)$ is constant-column ($1$-reductive, $a*b = c*b$); and $\ep(U_{R_*}) = \frac{d(d-1)}{(d+1)^2} \iff E(*) = d^3 \iff (*)$ is a \emph{Latin rack} (every right translation $a \mapsto a*b$ is bijective).
+  \item \textbf{Order-$2$ collapse:} Every rack of order $d = 2$ is constant-column (\code{all_order2_racks_constant_column}), so $\ep(U_{R_*}) = 0 < \frac{1}{5} = \ep(\mathrm{Haar}_2)$.
+  \item \textbf{Universal Sub-Haar Rack Barrier:} For \emph{every} integer $d \ge 2$ and \emph{every} finite rack or quandle $(X, *)$ of order $d$,
+  \begin{equation}
+    \label{eq:sub-haar}
+    \ep(U_{R_*}) \;\le\; \frac{d(d-1)}{(d+1)^2} \;<\; \frac{(d-1)^2}{d^2 + 1} \;=\; \ep(\mathrm{Haar}_d),
+  \end{equation}
+  certified in cross-multiplied exact natural-number form $(d^4 - E(*))(d^2 + 1) < (d-1)^2 d^2 (d+1)^2$ (\code{universal_sub_haar_rack_barrier}). The Latin rack ceiling is tight at $d = 4$, attained by the tetrahedral quandle $Q_4$ with $\ep(Q_4) = \frac{12}{25} = 0.48 < \frac{9}{17} \approx 0.5294$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of strict inequality for $d \ge 3$]
+Cross-multiplying~\eqref{eq:sub-haar} gives
+\[
+  (d-1)^2 (d+1)^2 - d(d-1)(d^2 + 1) \;=\; (d-1)\bigl[(d-1)(d+1)^2 - d(d^2 + 1)\bigr] \;=\; (d-1)(d^2 - 2d - 1),
+\]
+which equals $(d-1)\bigl((d-1)^2 - 2\bigr) > 0$ for every integer $d \ge 3$. For $d = 2$, item~(3) yields $\ep = 0 < 1/5$.
+\end{proof}
+
+\subsection{2-Unitary Obstructions and Constructive Frobenius \texorpdfstring{$\AME(4, 4^m)$}{AME(4, 4\textasciicircum m)} Gates}
+
+Theorem~\ref{thm:sub-haar-barrier} proves that no classical rack/quandle $\YBE$ gate can ever reach even the Haar-random entanglement average, let alone the $2$-unitary $\AME(4, d)$ ceiling $(d-1)/(d+1)$. To break the barrier, one must pass to \emph{genuinely two-sided} (non-rack) set-theoretic $\YBE$ solutions whose coordinate maps $(f, g)$ form an $\OLS(d)$ pair.
+
+\begin{theorem}[2-Unitary Obstructions and Frobenius $\AME(4, 4^m)$ Family; C4b--C4c]
+\label{thm:two-unitary}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Universal $2$-unitary pentagon no-go (\tagk{kernel-checked}):} For every type $\alpha$ with $|\alpha| \ge 2$, no $\OLS$ map $s = (f, g) : \alpha^2 \to \alpha^2$ can satisfy the pentagon equation $s_{23} s_{13} s_{12} = s_{12} s_{23}$ (\code{two_unitary_pentagon_ols_impossible}, zero axioms). Indeed, if $(X, \cdot)$ is a Latin semigroup (hence a group), the CMM identity $\theta_x(y) \cdot \theta_{x\cdot y}(z) = \theta_x(y \cdot z)$ forces $\theta$ to be constant in its subscript, collapsing column-bijectivity of $g$.
+  \item \textbf{Small-dimension and algebraic obstructions:} No $\OLS(2)$ pair exists; at $d = 3$, exhaustive enumeration over all $12$ Latin squares and $72$ $\OLS(3)$ pairs yields $0$ braided and $0$ constant $\YBE$ solutions (\code{two_unitary_ybe_d3_exhaustive_impossibility}, \tagk{kernel-checked}). Over $\Z$ (and any integral domain of characteristic $\neq 2$), scalar-linear $\mathrm{GL}_1$ and involutive linear-block $\OLS$ maps obstruct braided $\YBE$ (\code{scalar_linear_ybe_obstruction_int}, \code{involutive_block_char2_obstruction_int}).
+  \item \textbf{Exact $d = 4$ classification (\tagk{certificate-checked}):} Exhaustive enumeration in both safe Rust and Zig~0.17.1 over all $576$ Latin squares and $6{,}912$ $\OLS(4)$ pairs yields exactly $24$ braided $\YBE$ solutions, $24$ constant $\YBE$ solutions, and $0$ pentagon solutions.
+  \item \textbf{Constructive infinite Frobenius $\AME(4, 4^m)$ braided $\YBE$ family (\tagk{kernel-checked}):} Let $\F_4 = \{0, 1, \omega, \omega^2\}$ with Frobenius involution $\bar{z} = z^2$. For every $m \in \N$ ($d = 4^m$), define $R_{\mathrm{Frob}}^{(m)} : (\F_4^m)^2 \to (\F_4^m)^2$ coordinatewise by
+  \begin{equation}
+    \label{eq:frob-gate}
+    R_{\mathrm{Frob}}^{(m)}(x, y) \;=\; \bigl(\omega x + \bar{y},\;\; \omega^2 \bar{x} + \omega^2 y\bigr).
+  \end{equation}
+  Then for \emph{every} $m \in \N$, $R_{\mathrm{Frob}}^{(m)}$ is simultaneously involutive, a $2$-unitary $\OLS(4^m)$ pair, and a braided $\YBE$ solution (\code{frobenius_f4m_involutive}, \code{frobenius_f4m_ols_2unitary}, \code{frobenius_f4m_braided_ybe}). For every $m \ge 1$, it shatters the Sub-Haar Rack Barrier and reaches the maximal $\AME(4, 4^m)$ entangling power $\ep = (4^m - 1)/(4^m + 1) > \ep(\mathrm{Haar}_{4^m})$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Live Moonlab WebAssembly 4-Qubit and 6-Qubit Numerical Replay}
+
+To corroborate Theorem~\ref{thm:sub-haar-barrier} and Theorem~\ref{thm:two-unitary}(4) in a physical quantum-circuit simulator, we compiled both $Q_4$ ($13$ $\mathrm{CNOT}$ gates) and $R_{\mathrm{Frob}}^{(1)}$ ($14$ $\mathrm{CNOT}$ gates) as reversible $4$-qubit basis-permutation circuits and executed $858$ live $4$-qubit and $6$-qubit circuits using a SHA-256-pinned build of Tsotchke's Moonlab WebAssembly statevector simulator (\code{scripts/replay_moonlab_wasm.mjs}, tagged strictly \tagk{numerical_approximation}). Averaging linear entropy over all $20 \times 20 = 400$ product pairs of the exact $2$-qubit mutually unbiased bases ($5$ commuting Pauli triples, verified to max overlap error $8.88 \times 10^{-16}$) forms an exact projective $2$-design matching~\eqref{eq:zanardi-perm}. Table~\ref{tab:moonlab} summarizes the numerical agreement.
+
+\begin{table}[htbp]
+\centering
+\caption{Live $858$-circuit Tsotchke Moonlab WebAssembly statevector replay (\texttt{numerical\_approximation}; \texttt{results/moonlab\_replay\_receipt.json}).}
+\label{tab:moonlab}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L r r r r@{}}
+\toprule
+\textbf{Quantum Gate / Circuit Check} & \textbf{CNOTs} & \textbf{Exact} & \textbf{Moonlab float64} & \textbf{Error} \\
+\midrule
+Rack $Q_4$ entangling power ($400$ MUB pairs) & 13 & $12/25 = 0.48$ & $0.4799999999999999$ & $1.11 \times 10^{-16}$ \\
+Frobenius $R_{\mathrm{Frob}}^{(1)}$ entangling power ($400$ pairs) & 14 & $3/5 = 0.60$ & $0.6000000000000000$ & $0.00 \times 10^{0}$ \\
+Haar average reference at $d = 4$ & --- & $9/17 \approx 0.5294$ & --- & --- \\
+$Q_4$ $6$-qubit braided $\YBE$ check & $3 \times 13$ & $0$ & $0.00 \times 10^{0}$ & $0.00 \times 10^{0}$ \\
+$R_{\mathrm{Frob}}^{(1)}$ $6$-qubit braided $\YBE$ check & $3 \times 14$ & $0$ & $0.00 \times 10^{0}$ & $0.00 \times 10^{0}$ \\
+Toffoli $6$-qubit Zamolodchikov tetrahedron & --- & $0$ & $0.00 \times 10^{0}$ & $0.00 \times 10^{0}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig4_quantum_entanglement_barrier.pdf}
+  \caption{Chain~4: Universal Sub-Haar Rack Entanglement Barrier versus constructive Frobenius $\AME(4, 4^m)$ braided $\YBE$ gates across $2 \le d \le 16$. The shaded barrier separates the Latin rack ceiling $d(d-1)/(d+1)^2$ (with $0$ at $d=2$) from the Haar-random average $(d-1)^2/(d^2+1)$, while the $2$-unitary $\AME(4,d)$ ceiling $(d-1)/(d+1)$ is unattainable at $d \in \{2,3\}$ ($\times$) and attained constructively by $R_{\mathrm{Frob}}^{(m)}$ at $d = 4, 16$ ($\star$), corroborated by live Moonlab float64 measurements at $d = 4$.}
+  \label{fig:quantum-barrier}
+\end{figure}
+\FloatBarrier
+
+% ============================================================================
+\section{Multi-Kernel Lean Verification and Polyglot Architecture}
+\label{sec:verification}
+
+To guard against both proof-assistant kernel bugs and computational implementation defects, we enforce two orthogonal verification layers.
+
+\subsection{Six Independent Lean Type-Checking Kernels}
+
+The formalization comprises $56$ Lean~4.35.0 modules ($28{,}700$ theorems) built with zero Mathlib dependencies, \code{autoImplicit = false}, Palomar \code{module} isolation headers, and a strict \code{PalomarChallenge} / \code{PalomarSolution} specification split (\code{PalomarChallenge.lean} holds statement-only \code{sorry} targets and is excluded from \code{defaultTargets}). Because exporting an entire Lean environment dumps unused declarations from \code{Init.Prelude} (including \code{sorryAx}), our export script passes the $15$ top-level theorem roots explicitly to \code{leanexport}, producing a $19{,}014{,}325$-byte transitive dependency cone verified to contain zero \code{sorryAx} occurrences. Every theorem is checked by all six kernels plus a negative tamper control (verifying that Lean rejects the false claim $\mathrm{laverRow1Period}(3) = 5$); results are archived in \code{results/lean_six_kernels_receipt.json} and summarized in Table~\ref{tab:kernels}.
+
+\begin{table}[htbp]
+\centering
+\caption{Live six-kernel Lean~4.35.0 verification receipt across all $28{,}700$ theorems (zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}).}
+\label{tab:kernels}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L l l r@{}}
+\toprule
+\textbf{Verification Stage / Kernel} & \textbf{Implementation} & \textbf{Result} & \textbf{Time (s)} \\
+\midrule
+1. \code{lake build} (all $56$ modules, $0$ warnings) & Lean~4.35.0 (C++/Lean) & \textbf{PASS} & 0.22 \\
+2. \code{VerifyAxioms.lean} ($47$ headline declarations) & Lean~4.35.0 kernel & \textbf{PASS} & 0.83 \\
+3. \code{leanchecker --fresh PalomarSolution} & Independent Lean checker & \textbf{PASS} & 95.69 \\
+4. \code{leanchecker-paranoid} (\code{--fresh}) & Paranoid Lean checker & \textbf{PASS} & 142.78 \\
+5. \code{leanexport} targeted cone ($15$ roots, $19.0$\,MB) & Exporter (\code{sorryAx: false}) & \textbf{PASS} & 1.45 \\
+6a. \code{nanoda_bin} over exported cone & Independent Rust kernel & \textbf{PASS} & 46.27 \\
+6b. \code{con-leche --verified} over exported cone & Independent C++ kernel & \textbf{PASS} & 15.08 \\
+6c. \code{con-ron --verified} over exported cone & Independent Rust kernel & \textbf{PASS} & 9.48 \\
+7. Negative tamper test ($\mathrm{laverRow1Period}\;3 = 5$) & Expected rejection (\code{rc=1}) & \textbf{PASS} & 0.67 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Across all $47$ audited headline declarations in \code{results/lean_axioms.txt} (checked byte-for-byte against \code{README.md} by \code{scripts/check_readme_axioms.py}), every axiom lies strictly within \code{[propext, Classical.choice, Quot.sound]}; moreover, \code{QuantumSimplex} and all $28{,}500+$ theorems in \code{LDAtlas} require at most \code{[propext, Quot.sound]} (zero \code{Classical.choice}), and the core Simplex Trinity biconditionals depend on \emph{zero axioms}.
+
+\subsection{Six-Language Polyglot Differential Parity}
+
+All discrete enumerations and arithmetic invariants are cross-checked bit-for-bit across six independent languages (\code{results/polyglot_differential_receipt.json}):
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{x86-64 GAS Assembly + ISO~C11} (\code{asm/simplex_kernels.S}, \code{c/simplex_engine.c}, compiled with strict warnings-as-errors flags \code{-O3 -std=c11 -Wall -Wextra -Werror -Wpedantic -Wconversion -Wshadow}, $0$ warnings; $100{,}000$ differential fuzz trials with $0$ ASM-vs.-C11 mismatches, plus an LLVM libFuzzer harness \code{c/fuzz_simplex.c});
+  \item \textbf{C++20 Equational Prover} (\code{cpp/ld_equational_prover.cpp}, synthesizing all $1{,}699$ pure term-mode Lean proofs);
+  \item \textbf{Safe Rust} (\code{rust/src/main.rs}, \code{#![forbid(unsafe_code)]}, zero external crates; verifying Laver $A_0\dots A_{14}$, order-$2/3$ pentagon, $2$-color tetrahedron, $\OLS(3)$, $\OLS(4)$, and rack collision spectra for $d \le 4$);
+  \item \textbf{Zig~0.17.1} (\code{zig/src/main.zig}, confirming Laver $A_0\dots A_9$, order-$2$ pentagon, and $\OLS(4)$);
+  \item \textbf{Exact Python Oracle} (\code{reference/naive_oracle.py}, arbitrary-precision \code{int}/\code{Fraction} arithmetic with strict \code{bool} rejection, Hypothesis $S_4$-conjugation property tests, and explicit mutation controls in \code{tests/test_all.py}).
+\end{itemize}
+\FloatBarrier
+
+% ============================================================================
+\section{Limitations, Open Problems, and Governance Disclosures}
+\label{sec:governance}
+
+\subsection{Explicit Scope Boundaries and Open Problems}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Laver's $I_3$ conjecture remains open:} Theorem~\ref{thm:laver-periods}(3) reduces $\mathrm{LaverPeriodConjecture}$ bi-implicationally to $H_{\mathrm{MidTrap}}$; proving or refuting $H_{\mathrm{MidTrap}}$ in $\mathrm{ZFC}$ remains completely open.
+  \item \textbf{LD-ETP corpus horizon:} Theorem~\ref{thm:ld-atlas} resolves all $24{,}806$ ordered pairs among $M = 158$ selected identities; extending the fully machine-checked atlas to all higher-depth identities in $\LD$-algebras remains open.
+  \item \textbf{Order-$3$ pentagon equivalence convention:} Theorem~\ref{thm:pentagon3} applies strictly to the exact definition $s_{23} s_{13} s_{12} = s_{12} s_{23}$ under conjugation isomorphism $(\psi \times \psi) s = t (\psi \times \psi)$ from~\cite{Mazzotta2025}. Coarser equivalences (e.g., permitting coordinate reversal) yield strictly fewer than $198$ classes, never $202$.
+  \item \textbf{Intermediate-dimension $2$-unitary $\YBE$ spectrum:} We proved impossibility at $d \in \{2, 3\}$, classified $d = 4$ ($24/6{,}912$), and constructed infinite solutions at $d = 4^m$ ($m \ge 1$). Determining for which non-power-of-$4$ dimensions ($d = 5, 7, 8, 9, \dots$) a $2$-unitary permutation $\YBE$ gate exists remains open.
+\end{enumerate}
+
+\subsection{CRediT, AI-Assistance, COI, and Availability Statements}
+\leavevmode\par\smallskip\noindent
+\textbf{Author Contributions (CRediT):} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}) was responsible for Conceptualization, Methodology, Investigation, Software, Formal Verification Oversight, Writing, and Validation.
+
+\textbf{AI-Assistance Disclosure:} AI coding and proof-engineering assistants (Antigravity / Gemini) assisted with Lean~4 proof drafting, polyglot implementation, LaTeX preparation, and structured hardening audits under human direction. Every mathematical claim was independently verified by six Lean kernels and multi-language differential checks, and every citation was verified live against Crossref and arXiv APIs (\code{results/citations_verification_receipt.json}). No runtime AI models are shipped in the software artifact.
+
+\textbf{Competing Interests:} The author declares no competing financial or non-financial interests.
+
+\textbf{Code, Proofs, and Data Availability:} All Lean~4 sources, native engines, frozen JSON corpora, verification receipts, and LaTeX sources are released in the repository \code{simplex-laver-frontier} (v1.0.0) under dual licensing: \code{Apache-2.0} for code and \code{CC-BY-4.0} for manuscript, figures, and documentation.
+
+\begingroup
+\raggedright
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

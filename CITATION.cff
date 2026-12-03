@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this formalization, computational corpus, or manuscript, please cite it as below."
+type: software
+title: "The Self-Distributive and Higher-Simplex Frontier: A Machine-Checked Equational Atlas, Laver Power-of-Two Rigidity, Order-3 Pentagon Classification, and 2-Unitary Yang–Baxter Gates"
+version: "1.0.0"
+date-released: "2026-12-03"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/simplex-laver-frontier"
+url: "https://0thernes.art"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "left self-distributivity"
+  - "Laver tables"
+  - "Yang-Baxter equation"
+  - "pentagon equation"
+  - "Zamolodchikov tetrahedron equation"
+  - "2-unitary gates"
+  - "entangling power"
+  - "Marshall Hall Steiner quasigroup"
+abstract: >-
+  A unified machine-checked mathematical and bare-metal polyglot investigation of four
+  interlocking frontiers in self-distributive algebra, higher-simplex equations, and
+  quantum entanglement: (1) a 100%-internally-resolved Lean 4.35.0 Equational Theories
+  Atlas strictly inside Left-Distributive algebras (M=158 laws, 24,806 ordered pairs,
+  0 unresolved, 28,700 total Lean 4 theorems verified across 6 independent kernels);
+  (2) universal Lean 4 proofs of Laver tables A_n, Power-of-Two Rigidity,
+  certified OEIS A098820 periods A_0..A_9, and an exact biconditional reduction of
+  Laver's open I_3-independent Unbounded-Period Conjecture; (3) complete refutation-tree
+  classification of all 3^18 = 387,420,489 order-3 maps yielding exactly 198 non-isomorphic
+  (1,115 labeled) Pentagon solutions (correcting the published count 202 by 4); and
+  (4) the Universal Sub-Haar Rack Entanglement Barrier together with a constructive
+  infinite family of involutive 2-unitary AME(4, 4^m) Braided Yang-Baxter gates.
