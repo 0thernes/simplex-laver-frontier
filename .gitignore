@@ -20,6 +20,9 @@ rust/target/
 zig/.zig-cache/
 zig/zig-out/
 zig/*.exe
+stack/bin/
+eshkol/*.exe
+eshkol/*.o
 *.pdb
 *.ilk
 *.exp
@@ -44,7 +47,8 @@ paper/build/
 *.fls
 *.fdb_latexmk
 
-# Local scratch and secrets
+# Local scratch, git bundles, and secrets
+*.bundle
 .env
 .env.local
 *.tmp

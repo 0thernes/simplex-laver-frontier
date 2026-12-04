@@ -19,6 +19,9 @@ def main() -> None:
     kernels = json.loads((ROOT / "results" / "lean_six_kernels_receipt.json").read_text(encoding="utf-8"))
     poly = json.loads((ROOT / "results" / "polyglot_differential_receipt.json").read_text(encoding="utf-8"))
     moonlab = json.loads((ROOT / "results" / "moonlab_replay_receipt.json").read_text(encoding="utf-8"))
+    qgtl = json.loads((ROOT / "results" / "qgtl_metric_report.json").read_text(encoding="utf-8"))
+    qrng = json.loads((ROOT / "results" / "qrng_statistical_report.json").read_text(encoding="utf-8"))
+    eshkol_txt = (ROOT / "results" / "eshkol_report.txt").read_text(encoding="utf-8")
 
     # Compact payload: 158 laws + 158x158 matrix string + SCC counts + witnesses
     laws_compact = [
@@ -66,6 +69,9 @@ def main() -> None:
             "frob_err": moonlab["gates_d4_4qubit"]["frobenius_2unitary_Frob1"]["abs_error_vs_exact"],
             "toffoli_l2": moonlab["toffoli_3simplex_tetrahedron_6qubit"]["l2_error_lhs_vs_rhs"],
         },
+        "qgtl": qgtl["fubini_study_metric_trajectories"],
+        "qrng": {"outcome": qrng["statistical_outcome"], "total_per_arm": qrng["total_trials_per_arm"]},
+        "eshkol_pass": "ESHKOL-PASS" in eshkol_txt,
     }
 
     payload_json = json.dumps(payload, separators=(",", ":"))
@@ -521,11 +527,15 @@ def main() -> None:
     updateQuantum();
 
     const ml = DATA.moonlab;
+    const qg = DATA.qgtl;
+    const qr = DATA.qrng;
     document.getElementById('moonlab-summary').innerHTML = `
       Executed <strong>${{ml.circuits}}</strong> live 4-qubit and 6-qubit statevector circuits via pinned Tsotchke Moonlab WebAssembly:
       Tetrahedral quandle <code>Q_4</code> measured <code>e_p = ${{ml.q4_ep.toFixed(15)}}</code> (error vs. exact <code>12/25</code>: <code>${{ml.q4_err.toExponential(2)}}</code>);
       Frobenius 2-unitary <code>R_Frob^(1)</code> measured <code>e_p = ${{ml.frob_ep.toFixed(15)}}</code> (error vs. exact <code>3/5</code>: <code>${{ml.frob_err.toExponential(2)}}</code>);
-      6-qubit Toffoli 3-simplex Zamolodchikov Tetrahedron L2 error: <code>${{ml.toffoli_l2.toExponential(2)}}</code>.
+      6-qubit Toffoli 3-simplex Zamolodchikov Tetrahedron L2 error: <code>${{ml.toffoli_l2.toExponential(2)}}</code>.<br>
+      <strong>Tsotchke QGTL (CP^15 Fubini&ndash;Study Metric):</strong> <code>120/120</code> orthogonal basis pairs (<code>dev = 0.00e+0</code>); trajectory metrics <code>g_tt(Frob) = ${{qg.frobenius_2unitary_g_tt_mean.toFixed(8)}}</code> (exact <code>1.0</code>, err <code>${{qg.frobenius_2unitary_max_abs_error.toExponential(2)}}</code>) vs. <code>g_tt(Q_4) = ${{qg.tetrahedral_Q4_g_tt_mean.toFixed(8)}}</code> (exact <code>2/3</code>, err <code>${{qg.tetrahedral_Q4_max_abs_error.toExponential(2)}}</code>).<br>
+      <strong>Eshkol &amp; Tsotchke QRNG Control:</strong> Eshkol exact verifier <code>${{DATA.eshkol_pass ? 'ESHKOL-PASS' : 'FAIL'}}</code>; pre-registered <code>${{qr.total_per_arm.toLocaleString()}}</code>-trial/arm QRNG vs. PCG32 paired test <code>${{qr.outcome}}</code> (Holm&ndash;Bonferroni <code>p &ge; 0.8129</code>).
     `;
   </script>
 </body>

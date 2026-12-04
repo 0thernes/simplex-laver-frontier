@@ -1,0 +1,8 @@
+ESHKOL exact algebraic verification for simplex-laver-frontier (classical computation, outside Lean trust base)
+ESHKOL q4_ld_and_energy64 1
+ESHKOL frob_f4_involutive 1
+ESHKOL frob_f4_braided_ybe_64_triples 1
+ESHKOL sub_haar_barrier_poly_d3_to_d200 1
+ESHKOL laver_a2_ld_and_nonassoc 1
+ESHKOL burnside_pentagon_order3_198 1
+ESHKOL-PASS

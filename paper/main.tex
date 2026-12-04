@@ -17,10 +17,10 @@
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
 
 \setlength{\textwidth}{6.3in}
-\setlength{\textheight}{8.8in}
+\setlength{\textheight}{8.9in}
 \setlength{\oddsidemargin}{0.1in}
 \setlength{\evensidemargin}{0.1in}
-\setlength{\topmargin}{-0.2in}
+\setlength{\topmargin}{-0.25in}
 \setlength{\emergencystretch}{3em}
 \raggedbottom
 
@@ -74,7 +74,7 @@
 \begin{document}
 
 \begin{abstract}
-Left self-distributivity, $x * (y * z) = (x * y) * (x * z)$, links universal algebra, large-cardinal set theory, low-dimensional topology, higher-simplex integrability, and quantum gate theory. We present a unified, machine-checked investigation across four interlocking algebraic frontiers, formalized in zero-Mathlib Lean~4.35.0 ($28{,}700$ theorems across $56$ modules with zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, and axioms strictly within \code{[propext, Classical.choice, Quot.sound]}), independently replayed across six distinct Lean type-checking kernels and differentially cross-checked across six programming languages (x86-64 GAS Assembly, ISO~C11, C++20, safe Rust, Zig~0.17.1, and exact rational Python).
+Left self-distributivity, $x * (y * z) = (x * y) * (x * z)$, links universal algebra, large-cardinal set theory, low-dimensional topology, higher-simplex integrability, and quantum gate theory. We present a unified, machine-checked investigation across four interlocking algebraic frontiers, formalized in zero-Mathlib Lean~4.35.0 ($28{,}700$ theorems across $56$ modules with zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, and axioms strictly within \code{[propext, Classical.choice, Quot.sound]}), independently replayed across six distinct Lean type-checking kernels and cross-verified across an $11$-engine polyglot and quantum-simulation stack (x86-64 GAS Assembly, ISO~C11, C++20, safe Rust, Zig~0.17.1, Eshkol, exact rational Python, Tsotchke Moonlab WebAssembly, QGTL differential geometry, and QRNG statistical testing).
 
 First, inspired by the Equational Theories Project, we completely resolve the universal implication graph of $M = 158$ canonical equational laws strictly inside left-distributive algebras: all $24{,}806$ ordered pairs are settled with zero unresolved cases ($5{,}753$ implications derived from $1{,}699$ C++20-synthesized term-mode rewrite proofs, $19{,}040$ finite countermodels from $42$ exotic left-distributive algebras, and $13$ countermodels from Marshall Hall's symbolic $81$-element commutative non-medial Steiner quasigroup on $\F_3^4$), partitioning the corpus into $113$ equivalence classes and $240$ Hasse cover edges. Second, we formalize from scratch the universal existence, uniqueness, quotient homomorphism tower $\pi_n : A_{n+1} \twoheadrightarrow A_n$, and non-associativity ($n \ge 2$) of all Laver tables $A_n$, prove a \emph{Universal Power-of-Two Rigidity Theorem} characterizing cyclic-shift left-distributive algebras, certify the exact OEIS~A098820 row-$1$ periods of $A_0,\dots,A_9$ via linear-time trie reflection, and establish an exact biconditional midpoint-trap reduction of Laver's unbounded-period conjecture (explicitly noting that the parent large-cardinal $I_3$ conjecture remains \emph{open} in $\mathrm{ZFC}$). Third, we prove exact biconditionals linking the Yang--Baxter, pentagon, and Zamolodchikov tetrahedron equations, census all $8^8$ two-color tetrahedron maps ($406$ labeled, $26$ bijective), and execute a kernel-checked refutation-tree classification of all $3^{18} = 387{,}420{,}489$ order-$3$ maps, proving there are \emph{exactly $198$ non-isomorphic ($1{,}115$ labeled)} set-theoretic pentagon solutions---certifying a four-class erratum against the count $202$ cited in Mazzotta's survey. Fourth, we derive an exact integer collision-energy identity for finite rack Yang--Baxter permutation gates, proving a \emph{Universal Sub-Haar Rack Entanglement Barrier} for all local dimensions $d \ge 2$, a universal $2$-unitary pentagon no-go theorem, exhaustive $d = 3$ $2$-unitary Yang--Baxter impossibility ($0/72$), exact $d = 4$ classification ($24/6{,}912$), and an infinite constructive family of involutive Frobenius $\AME(4, 4^m)$ braided Yang--Baxter gates shattering the rack barrier for every $m \ge 1$, corroborated by $858$ live Moonlab WebAssembly $4$- and $6$-qubit numerical statevector circuits.
 \end{abstract}
@@ -109,7 +109,7 @@ The purpose of this paper is to prove and machine-check a linked chain of theore
 This manuscript is an independent research preprint and has \textbf{not been peer reviewed}. AI coding and proof-engineering assistants were used under human direction during Lean proof drafting, polyglot implementation, typesetting, and audit passes, as disclosed in Section~\ref{sec:governance}. No unverified AI output is relied upon: every theorem is kernel-checked across six independent verifiers, every discrete census is cross-checked across multiple compiled languages, and every bibliographic reference is checked live against Crossref and arXiv APIs.
 \end{remark}
 
-Table~\ref{tab:claims} summarizes the eleven numbered claims established in this work alongside their epistemic tags and primary Lean~4 modules.
+Table~\ref{tab:claims} summarizes the twelve numbered claims established in this work alongside their epistemic tags and primary modules.
 
 \begin{table}[htbp]
 \centering
@@ -131,6 +131,7 @@ C3b & Exhaustive order-$3$ pentagon census over all $3^{18}$ maps: exactly $198$
 C4a & Exact rack collision-energy formula, double rigidity, and Universal Sub-Haar Rack Entanglement Barrier ($\forall d \ge 2$). & \tagk{kernel-checked} & \code{QuantumSimplex} \\
 C4b & Universal $2$-unitary pentagon no-go ($\forall |\alpha| \ge 2$), $d=3$ YBE impossibility ($0/72$), and $d=4$ exact census ($24/6{,}912$). & \tagk{kernel} / \tagk{cert} & \code{QuantumSimplex} \\
 C4c & Infinite constructive Frobenius $\AME(4, 4^m)$ involutive braided YBE family ($\forall m \ge 1$) + $858$-circuit Moonlab WASM replay. & \tagk{kernel} / \tagk{num} & \code{QuantumSimplex} \\
+C5 & $11$-engine Tsotchke \& polyglot corroboration: Eshkol exact verifier (\code{ESHKOL-PASS}), QGTL Fubini--Study metrics ($g_{\theta\theta} = 1$ vs.\ $2/3$), and QRNG vs.\ PCG32 paired statistical test (\code{NULL_CONFIRMED}). & \tagk{cert} / \tagk{num} & \code{eshkol/}, \code{stack/} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -500,16 +501,43 @@ The formalization comprises $56$ Lean~4.35.0 modules ($28{,}700$ theorems) built
 
 Across all $47$ audited headline declarations in \code{results/lean_axioms.txt} (checked byte-for-byte against \code{README.md} by \code{scripts/check_readme_axioms.py}), every axiom lies strictly within \code{[propext, Classical.choice, Quot.sound]}; moreover, \code{QuantumSimplex} and all $28{,}500+$ theorems in \code{LDAtlas} require at most \code{[propext, Quot.sound]} (zero \code{Classical.choice}), and the core Simplex Trinity biconditionals depend on \emph{zero axioms}.
 
-\subsection{Six-Language Polyglot Differential Parity}
+\subsection{Eleven-Engine Polyglot Parity, QGTL Geometry, and QRNG Statistics}
 
-All discrete enumerations and arithmetic invariants are cross-checked bit-for-bit across six independent languages (\code{results/polyglot_differential_receipt.json}):
+All discrete enumerations and arithmetic invariants are cross-checked bit-for-bit across independent compiled languages (\code{results/polyglot_differential_receipt.json}) and corroborated by the classical Tsotchke quantum stack:
 \begin{itemize}[leftmargin=1.8em]
-  \item \textbf{x86-64 GAS Assembly + ISO~C11} (\code{asm/simplex_kernels.S}, \code{c/simplex_engine.c}, compiled with strict warnings-as-errors flags \code{-O3 -std=c11 -Wall -Wextra -Werror -Wpedantic -Wconversion -Wshadow}, $0$ warnings; $100{,}000$ differential fuzz trials with $0$ ASM-vs.-C11 mismatches, plus an LLVM libFuzzer harness \code{c/fuzz_simplex.c});
+  \item \textbf{x86-64 GAS Assembly + ISO~C11} (\code{asm/simplex_kernels.S}, \code{c/simplex_engine.c}, compiled with strict warnings-as-errors flags \code{-O3 -std=c11 -Wall -Wextra -Werror -Wpedantic -Wconversion -Wshadow}, $0$ warnings; $100{,}000$ differential fuzz trials with $0$ ASM-vs.-C11 mismatches, plus an LLVM libFuzzer harness \code{c/fuzz_simplex.c} and CBMC bounded model-checking harness \code{c/cbmc_harness.c});
   \item \textbf{C++20 Equational Prover} (\code{cpp/ld_equational_prover.cpp}, synthesizing all $1{,}699$ pure term-mode Lean proofs);
   \item \textbf{Safe Rust} (\code{rust/src/main.rs}, \code{#![forbid(unsafe_code)]}, zero external crates; verifying Laver $A_0\dots A_{14}$, order-$2/3$ pentagon, $2$-color tetrahedron, $\OLS(3)$, $\OLS(4)$, and rack collision spectra for $d \le 4$);
   \item \textbf{Zig~0.17.1} (\code{zig/src/main.zig}, confirming Laver $A_0\dots A_9$, order-$2$ pentagon, and $\OLS(4)$);
-  \item \textbf{Exact Python Oracle} (\code{reference/naive_oracle.py}, arbitrary-precision \code{int}/\code{Fraction} arithmetic with strict \code{bool} rejection, Hypothesis $S_4$-conjugation property tests, and explicit mutation controls in \code{tests/test_all.py}).
+  \item \textbf{Eshkol} (\code{eshkol/simplex_laver_verify.esk}, compiled via \code{eshkol-run}; independently verifying $Q_4$ energy $64$, $R_{\mathrm{Frob}}^{(1)}$ involutivity and $64$-triple braided $\YBE$, barrier polynomial positivity across $3 \le d \le 200$, $A_2$ non-associativity, and Burnside $198$; output \code{ESHKOL-PASS} in \code{results/eshkol_report.txt});
+  \item \textbf{Exact Python Oracle} (\code{reference/naive_oracle.py}, arbitrary-precision \code{int}/\code{Fraction} arithmetic with strict \code{bool} rejection, Hypothesis $S_4$-conjugation property tests, and explicit mutation controls in \code{tests/test_all.py});
+  \item \textbf{Tsotchke QGTL Differential Geometry} (\code{stack/simplex_qgtl.c}, linked against unmodified MIT \code{differential_geometry.c}, tagged \tagk{numerical_approximation}): verifies all $120$ basis-ray pairs in $\C\mathbb{P}^{15}$ under both $U_{Q_4}$ and $U_{\mathrm{Frob}}^{(1)}$ have Fubini--Study distance $\pi/2$ (max deviation $0.00 \times 10^{0}$), and measures the continuous unitary trajectory metrics $g_{\theta\theta}(\theta)$ along $U_{\mathrm{Frob}}(\theta) = \cos\theta\,I - i\sin\theta\,U_{\mathrm{Frob}}^{(1)}$ ($g_{\theta\theta} = 1.00000000$, exact $1$, max error $8.30 \times 10^{-9}$) versus the order-$3$ spectral trajectory $U_{Q_4}(\theta)$ ($g_{\theta\theta} = 0.66666666$, exact $2/3$, max error $1.55 \times 10^{-8}$, metric ratio $3/2$; \code{results/qgtl_metric_report.json});
+  \item \textbf{Tsotchke QRNG Statistical Control} (\tagk{numerical_approximation}; \code{stack/simplex_qrng.c}): runs $64$ paired batches of $4{,}000$ trials ($256{,}000$ per arm, analyzed in \code{scripts/run_qrng_statistical_experiment.py}) comparing the verbatim MIT Tsotchke $64$-bit classical mixer (not hardware quantum entropy) against PCG32 across three discrete uniform hit rates: order-$3$ $\LD$ algebras ($224/19{,}683 = 0.011380$; QRNG $0.011453$ vs.\ PCG32 $0.011137$, Holm--Bonferroni $p = 0.8129$, Cliff's $\delta = +0.167$), order-$3$ semigroups ($113/19{,}683 = 0.005741$; $p = 1.0000$, $\delta = -0.086$), and $2$-color tetrahedron maps ($406/16{,}777{,}216$; $p = 1.0000$, $\delta = +0.047$), honestly confirming the pre-registered null (\code{NULL_CONFIRMED}; \code{results/qrng_statistical_report.json}).
 \end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the eleven independent verification and simulation engines.}
+\label{tab:engines}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l L l@{}}
+\toprule
+\textbf{Engine} & \textbf{Trust Role} & \textbf{Primary Verified Scope} & \textbf{Status} \\
+\midrule
+1. Lean~4.35.0 (6 kernels) & Logical TCB & All $28{,}700$ theorems; $0$ \texttt{sorry}; $6/6$ kernels + tamper test & \textbf{PASS} \\
+2. x86-64 GAS Assembly & Bare-metal & $\LD$ \& $2$-color tetrahedron kernels ($100\mathrm{k}$ fuzz, $0$ mismatches) & \textbf{PASS} \\
+3. ISO~C11 (\code{-Werror}) & Bare-metal & Laver $A_0\dots A_{12}$, Pent-$2/3$ ($198$), Tetra-$2$ ($406$), CBMC/fuzz & \textbf{PASS} \\
+4. C++20 Prover & Certificate gen. & Synthesizes $1{,}699$ pure term-mode $\LD$-ETP Lean proofs & \textbf{PASS} \\
+5. Safe Rust & Safe differential & \code{#![forbid(unsafe_code)]}: $A_0\dots A_{14}$, Pent-$3$, $\OLS(3,4)$, racks & \textbf{PASS} \\
+6. Zig~0.17.1 & Independent bin. & $A_0\dots A_9$, order-$2$ pentagon ($24$), $\OLS(4)$ ($24/6{,}912$) & \textbf{PASS} \\
+7. Eshkol & Exact Scheme & $Q_4$ energy $64$, $R_{\mathrm{Frob}}^{(1)}$ YBE, barrier $3\le d\le 200$, Burnside $198$ & \textbf{PASS} \\
+8. Python Exact Oracle & Reference oracle & Exact \code{int}/\code{Fraction}, strict \code{bool}, Hypothesis, mutants & \textbf{PASS} \\
+9. Moonlab WASM & \tagk{num_approx} & $858$ $4$-/$6$-qubit circuits ($Q_4$, $R_{\mathrm{Frob}}^{(1)}$, Toffoli; err $\le 1.11\times 10^{-16}$) & \textbf{PASS} \\
+10. QGTL \code{diffgeo} & \tagk{num_approx} & $\C\mathbb{P}^{15}$ Fubini--Study $120/120$ orth., $g_{\theta\theta} = 1$ vs.\ $2/3$ ($\le 1.55\times 10^{-8}$) & \textbf{PASS} \\
+11. QRNG Mixer & \tagk{num_approx} & KAT PASS + $256\mathrm{k}$/arm Holm--Bonferroni null test (\code{NULL_CONFIRMED}) & \textbf{PASS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 \FloatBarrier
 
 % ============================================================================
@@ -537,6 +565,8 @@ All discrete enumerations and arithmetic invariants are cross-checked bit-for-bi
 
 \begingroup
 \raggedright
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0.5pt plus 0.5pt}\setlength{\parskip}{0pt}}
 \bibliographystyle{amsplain}
 \bibliography{refs}
 \endgroup

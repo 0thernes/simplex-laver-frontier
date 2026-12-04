@@ -1,0 +1,65 @@
+{
+  "engine": "Tsotchke quantum_rng C11 mixer (MIT)",
+  "epistemic_label": "numerical_approximation",
+  "honest_label": "Deterministic classical 64-bit mixer (NOT hardware quantum randomness)",
+  "seed": 20261204,
+  "kat_passed": true,
+  "first5": [
+    "70fbf4d0e182b88c",
+    "5ea34adbbffe7cf7",
+    "6e4a158789873b34",
+    "1c00bd3e82060cf1",
+    "1aa65eea8f0f2960"
+  ],
+  "batches": 64,
+  "trials_per_batch": 4000,
+  "total_trials_per_arm": 256000,
+  "statistical_outcome": "NULL_CONFIRMED",
+  "metrics": [
+    {
+      "metric": "order3_ld_hit_rate",
+      "exact_uniform_rate": 0.011380379007265153,
+      "qrng_mean_rate": 0.011453124999999998,
+      "prng_mean_rate": 0.011136718749999998,
+      "mean_diff_qrng_minus_prng": 0.0003164062499999999,
+      "bootstrap_95_ci": [
+        -0.00023828125000000016,
+        0.0008789062499999998
+      ],
+      "cliffs_delta": 0.166748046875,
+      "raw_sign_flip_p": 0.270972902709729,
+      "holm_bonferroni_p": 0.8129187081291871,
+      "significant_alpha_0_05": false
+    },
+    {
+      "metric": "order3_semigroup_hit_rate",
+      "exact_uniform_rate": 0.005740994767057867,
+      "qrng_mean_rate": 0.005601562500000001,
+      "prng_mean_rate": 0.005707031249999999,
+      "mean_diff_qrng_minus_prng": -0.00010546875,
+      "bootstrap_95_ci": [
+        -0.00047275390625,
+        0.00025
+      ],
+      "cliffs_delta": -0.0859375,
+      "raw_sign_flip_p": 0.58994100589941,
+      "holm_bonferroni_p": 1.0,
+      "significant_alpha_0_05": false
+    },
+    {
+      "metric": "tetra2_solution_hit_rate",
+      "exact_uniform_rate": 2.4199485778808594e-05,
+      "qrng_mean_rate": 2.34375e-05,
+      "prng_mean_rate": 1.171875e-05,
+      "mean_diff_qrng_minus_prng": 1.171875e-05,
+      "bootstrap_95_ci": [
+        -1.171875e-05,
+        3.5156250000000004e-05
+      ],
+      "cliffs_delta": 0.046875,
+      "raw_sign_flip_p": 0.5081491850814919,
+      "holm_bonferroni_p": 1.0,
+      "significant_alpha_0_05": false
+    }
+  ]
+}

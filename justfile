@@ -20,6 +20,15 @@ verify-lean:
 verify-polyglot:
     python3 scripts/collect_polyglot_receipts.py
 
+# Run live Tsotchke Quantum Stack (Moonlab WASM, QGTL Fubini-Study metric, QRNG stats, Eshkol)
+verify-tsotchke:
+    node scripts/replay_moonlab_wasm.mjs
+    mkdir -p stack/bin
+    zig cc -std=gnu11 -O2 -I third_party/qgtl/include -I third_party/qgtl/stub third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c stack/simplex_qgtl.c -o stack/bin/simplex_qgtl -lm && ./stack/bin/simplex_qgtl > results/qgtl_metric_report.json
+    zig cc -std=c11 -O2 -Wall -Wextra -Werror -Wpedantic -Wconversion -Wshadow stack/simplex_qrng.c -o stack/bin/simplex_qrng
+    python3 scripts/run_qrng_statistical_experiment.py
+    eshkol-run eshkol/simplex_laver_verify.esk -o stack/bin/simplex_eshkol && ./stack/bin/simplex_eshkol > results/eshkol_report.txt
+
 # Run live Moonlab WebAssembly 4-qubit & 6-qubit quantum replay
 verify-moonlab:
     node scripts/replay_moonlab_wasm.mjs

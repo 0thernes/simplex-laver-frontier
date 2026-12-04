@@ -1,0 +1,22 @@
+{
+  "engine": "Tsotchke QGTL (differential_geometry.c, MIT)",
+  "epistemic_label": "numerical_approximation",
+  "hilbert_space": "CP^15 (C^4 tensor C^4)",
+  "basis_ray_orthogonality": {
+    "q4_orthogonal_pairs": 120,
+    "q4_max_dev_from_pi_over_2": 0.000e+00,
+    "frob_orthogonal_pairs": 120,
+    "frob_max_dev_from_pi_over_2": 0.000e+00
+  },
+  "fubini_study_metric_trajectories": {
+    "points_sampled": 21,
+    "frobenius_2unitary_g_tt_mean": 0.999999999899,
+    "frobenius_2unitary_g_tt_exact": 1.0,
+    "frobenius_2unitary_max_abs_error": 8.295e-09,
+    "tetrahedral_Q4_g_tt_mean": 0.666666661189,
+    "tetrahedral_Q4_g_tt_exact": 0.6666666666666666,
+    "tetrahedral_Q4_max_abs_error": 1.552e-08,
+    "metric_speed_ratio_frob_over_q4": 1.500000012174
+  },
+  "status": "PASS"
+}

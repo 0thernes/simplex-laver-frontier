@@ -177,6 +177,24 @@ def test_receipts_present_and_passing():
     cr = json.loads(cites.read_text(encoding="utf-8"))
     assert cr["status"] == "PASS" and cr["failed"] == 0 and cr["passed"] >= 25
 
+    eshkol = ROOT / "results" / "eshkol_report.txt"
+    assert eshkol.exists() and "ESHKOL-PASS" in eshkol.read_text(encoding="utf-8")
+
+    qgtl = ROOT / "results" / "qgtl_metric_report.json"
+    assert qgtl.exists()
+    qr = json.loads(qgtl.read_text(encoding="utf-8"))
+    assert qr["status"] == "PASS" and qr["epistemic_label"] == "numerical_approximation"
+    assert qr["basis_ray_orthogonality"]["q4_orthogonal_pairs"] == 120
+    assert qr["basis_ray_orthogonality"]["frob_orthogonal_pairs"] == 120
+    assert qr["fubini_study_metric_trajectories"]["frobenius_2unitary_max_abs_error"] < 1e-6
+    assert qr["fubini_study_metric_trajectories"]["tetrahedral_Q4_max_abs_error"] < 1e-6
+
+    qrng = ROOT / "results" / "qrng_statistical_report.json"
+    assert qrng.exists()
+    sr = json.loads(qrng.read_text(encoding="utf-8"))
+    assert sr["kat_passed"] is True and sr["statistical_outcome"] == "NULL_CONFIRMED"
+    assert len(sr["metrics"]) == 3 and all(m["holm_bonferroni_p"] >= 0.05 for m in sr["metrics"])
+
 
 def test_checksums_and_frozen_artifacts():
     import hashlib
@@ -225,6 +243,47 @@ def test_lean_no_sorry_in_default_targets():
         assert not forbidden.search(code), f"Forbidden Lean token in {p}"
         checked += 1
     assert checked >= 50
+
+
+def test_eshkol_live_report():
+    eshkol = ROOT / "results" / "eshkol_report.txt"
+    assert eshkol.exists()
+    txt = eshkol.read_text(encoding="utf-8")
+    assert "ESHKOL-PASS" in txt
+    assert txt.count(" 1\n") >= 6
+
+
+def test_qgtl_fubini_study_metrics():
+    qgtl = ROOT / "results" / "qgtl_metric_report.json"
+    assert qgtl.exists()
+    qr = json.loads(qgtl.read_text(encoding="utf-8"))
+    assert qr["status"] == "PASS" and qr["epistemic_label"] == "numerical_approximation"
+    assert qr["basis_ray_orthogonality"]["q4_orthogonal_pairs"] == 120
+    assert qr["basis_ray_orthogonality"]["frob_orthogonal_pairs"] == 120
+    assert qr["fubini_study_metric_trajectories"]["frobenius_2unitary_max_abs_error"] < 1e-6
+    assert qr["fubini_study_metric_trajectories"]["tetrahedral_Q4_max_abs_error"] < 1e-6
+    assert abs(qr["fubini_study_metric_trajectories"]["metric_speed_ratio_frob_over_q4"] - 1.5) < 1e-6
+
+
+def test_qrng_preregistered_statistical_experiment():
+    qrng = ROOT / "results" / "qrng_statistical_report.json"
+    assert qrng.exists()
+    sr = json.loads(qrng.read_text(encoding="utf-8"))
+    assert sr["kat_passed"] is True
+    assert sr["statistical_outcome"] == "NULL_CONFIRMED"
+    assert sr["total_trials_per_arm"] == 256000
+    assert len(sr["metrics"]) == 3
+    assert all(m["holm_bonferroni_p"] >= 0.05 for m in sr["metrics"])
+
+
+def test_three_cycle_hardening_reports():
+    for cyc in (1, 2, 3):
+        rep = ROOT / "docs" / "reviews" / f"cycle{cyc}_report.json"
+        assert rep.exists(), f"Missing {rep}"
+        d = json.loads(rep.read_text(encoding="utf-8"))
+        assert d["total_checks"] == 1000
+        assert d["passed"] == 1000
+        assert d["failed"] == 0
 
 
 def test_legal_hygiene_no_llc():
