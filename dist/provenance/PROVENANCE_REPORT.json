@@ -1,0 +1,93 @@
+{
+  "repo": "simplex-laver-frontier",
+  "version": "v1.0.0",
+  "generated_utc": "2026-12-04T23:29:47Z",
+  "manifest_entries": 209,
+  "artifacts": {
+    "MANIFEST.sha256": {
+      "path": "MANIFEST.sha256",
+      "sha256": "c618f948585937dffa7d4de6011d0819b58af4a73ffd86b387278eb1a1259fef",
+      "size_bytes": 20034,
+      "rfc3161": {
+        "file": "dist/provenance/MANIFEST.sha256.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/MANIFEST.sha256.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    },
+    "Donahue_2026_simplex_laver_frontier.pdf": {
+      "path": "dist/Donahue_2026_simplex_laver_frontier.pdf",
+      "sha256": "b71784e1929c11ef1543a670ff97d85d5b29a7bbdc4280227974cc9c854812f9",
+      "size_bytes": 334173,
+      "rfc3161": {
+        "file": "dist/provenance/Donahue_2026_simplex_laver_frontier.pdf.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/Donahue_2026_simplex_laver_frontier.pdf.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    },
+    "arxiv_submission.tar.gz": {
+      "path": "dist/arxiv_submission.tar.gz",
+      "sha256": "4766f7473b4dc83bde2f8651dfe8f47c7af04f8bcaeea855e7bf1d1908fa34f5",
+      "size_bytes": 127868,
+      "rfc3161": {
+        "file": "dist/provenance/arxiv_submission.tar.gz.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/arxiv_submission.tar.gz.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    },
+    "CHECKSUMS.sha256": {
+      "path": "CHECKSUMS.sha256",
+      "sha256": "c1e9e32cbebd7ebe4de3b009c6bb7caa7db80fc10fffc7d84f7a390b9e4e9b8e",
+      "size_bytes": 1482,
+      "rfc3161": {
+        "file": "dist/provenance/CHECKSUMS.sha256.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/CHECKSUMS.sha256.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    }
+  },
+  "all_passed": true
+}

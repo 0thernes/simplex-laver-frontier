@@ -1,22 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 # SPDX-License-Identifier: Apache-2.0
-# Mirror of root formalization.yaml inside lean/ for Palomar toolchain discovery
-schema_version: "1.3"
-title: "The Self-Distributive & Higher-Simplex Frontier"
-author: "Alexander Stephen Donahue"
-orcid: "0009-0006-8168-9648"
-affiliation: "Independent Researcher, Spokane, WA, USA"
-lean_toolchain: "leanprover/lean4:v4.35.0"
-mathlib_dependency: false
-challenge_file: "Challenge.lean"
-solution_file: "Solution.lean"
-palomar_challenge_file: "PalomarChallenge.lean"
-palomar_solution_file: "PalomarSolution.lean"
-comparator_config: "comparator.json"
-axiom_audit_file: "VerifyAxioms.lean"
-statement_fidelity_file: "STATEMENT_FIDELITY.md"
-permitted_axioms:
-  - "propext"
-  - "Classical.choice"
-  - "Quot.sound"
-total_lean_theorems: 28700
-open_conjecture_status: "LaverPeriodConjecture: OPEN (exact biconditional reduction only)"
+# Copyright (c) 2026 Alexander Stephen Donahue
+version: v0.4
+release_version: 1.0.0
+project:
+  name: 'The Self-Distributive and Higher-Simplex Frontier: A Machine-Checked Equational Atlas, Laver
+    Power-of-Two Rigidity, Order-3 Pentagon Classification Erratum, and Universal Sub-Haar Rack Entanglement
+    Barrier'
+  description: 'Zero-Mathlib Lean 4.35.0 six-kernel formalization (28,715 theorems) unifying: (1) 100%-resolved
+    158-law Left-Distributive Equational Atlas (24,806 pairs, 0 open); (2) Laver tower existence, uniqueness,
+    universal power-of-two rigidity, and exact biconditional reduction of the open Laver Period Conjecture
+    to infinitely many midpoint traps; (3) exhaustive order-3 Pentagon classification across all 3^18
+    = 387,420,489 maps yielding exactly 198 non-isomorphic (1,115 labeled) solutions — correcting Mazzotta
+    (2020/2025, Comm. Math. 33(3))''s reported 202 by 4; and (4) the Universal Sub-Haar Rack Entanglement
+    Barrier plus constructive infinite AME(4,4^m) 2-unitary braided YBE gates.'
+  authors:
+  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, github:0thernes)
+  responsible_maintainers:
+  - Alexander Stephen Donahue (0_0@0thernes.art, github:0thernes)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.QA
+  - math.CO
+  - quant-ph
+  - cs.LO
+  msc2020:
+  - 16T25
+  - 20N02
+  - 81P40
+  - 03B35
+sources:
+- title: The Self-Distributive and Higher-Simplex Frontier
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/simplex-laver-frontier
+  type: original-proof
+  relationship: formalizes
+  note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not peer reviewed).
+- title: Set-theoretical solutions of the pentagon equation
+  authors:
+  - Marzia Mazzotta
+  id: https://doi.org/10.46298/cm.13199
+  type: article
+  relationship: other
+  note: Exhaustive machine-checked erratum correcting the order-3 pentagon non-isomorphic count from 202
+    to exact 198 across all 3^18 maps.
+status:
+  scope: 28,715 zero-Mathlib Lean 4.35.0 theorems verified across 6 independent kernels. Parent Laver
+    Period Conjecture remains OPEN in ZFC (only biconditional reduction is proved).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: manual
+    notes: Alexander Stephen Donahue directed problem formulation, frontier exploration, verification
+      standards (Build Standard v1.2.0), falsification audits, and manuscript review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    - Claude / Codex (local agentic workflows)
+    framework: Antigravity
+    notes: Assisted with zero-Mathlib Lean 4.35.0 proof engineering, six-kernel verification, polyglot
+      differential oracles, and AMS-LaTeX drafting under human direction.
+review:
+  status: self-assessed
+  notes: Independent research preprint (not externally peer reviewed). Verified locally across 6 independent
+    Lean 4.35.0 kernels (lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin) with
+    live negative tamper gates and independent compiled polyglot oracles.
+legacy_metadata:
+  schema_version: '1.3'
+  title: 'The Self-Distributive & Higher-Simplex Frontier: Machine-Checked Equational Atlas, Laver Power-of-Two
+    Rigidity, Order-3 Pentagon Classification, and 2-Unitary Yang–Baxter Gates'
+  author: Alexander Stephen Donahue
+  orcid: 0009-0006-8168-9648
+  affiliation: Independent Researcher, Spokane, WA, USA
+  contact: 0_0@0thernes.art
+  repository: https://github.com/0thernes/simplex-laver-frontier
+  license: Apache-2.0
+  lean_toolchain: leanprover/lean4:v4.35.0
+  mathlib_dependency: false
+  lean_project_root: lean
+  challenge_file: lean/Challenge.lean
+  solution_file: lean/Solution.lean
+  palomar_challenge_file: lean/PalomarChallenge.lean
+  palomar_solution_file: lean/PalomarSolution.lean
+  comparator_config: lean/comparator.json
+  axiom_audit_file: lean/VerifyAxioms.lean
+  statement_fidelity_file: lean/STATEMENT_FIDELITY.md
+  permitted_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  zero_sorry_verified: true
+  zero_native_decide_verified: true
+  zero_custom_axioms_verified: true
+  theorem_counts:
+    total_lean_theorems: 28700
+    ld_etp_laws: 158
+    ld_etp_ordered_pairs: 24806
+    ld_etp_unresolved_pairs: 0
+    ld_etp_direct_equational_proofs: 1699
+    ld_etp_finite_witness_models: 42
+    ld_etp_hall81_symbolic_theorems: 38
+    laver_tower_and_cert9_theorems: 60
+    pentagon_order3_and_cert_theorems: 55
+    quantum_simplex_theorems: 38
+    simplex_trinity_theorems: 13
+    witnesses_and_adversarial_theorems: 12
+  open_conjecture_status:
+    laver_unbounded_period_conjecture: OPEN_IN_ZFC_REDUCTION_ONLY
+  kernels_verified:
+  - lean4 (v4.35.0)
+  - leanchecker --fresh
+  - leanchecker-paranoid --fresh
+  - nanoda_bin
+  - con-leche --verified
+  - con-ron --verified

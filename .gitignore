@@ -54,3 +54,6 @@ paper/build/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Large kernel export & build artifacts
+dist/Solution.export
