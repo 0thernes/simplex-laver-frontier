@@ -36,7 +36,7 @@ sources:
   - Alexander Stephen Donahue
   id: https://github.com/0thernes/simplex-laver-frontier
   type: original-proof
-  relationship: formalizes
+  relationship: other
   note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not peer reviewed).
 - title: Set-theoretical solutions of the pentagon equation
   authors:
