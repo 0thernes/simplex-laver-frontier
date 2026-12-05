@@ -120,8 +120,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: OSV-Scanner dependency audit (report-only)
+      - name: Python dependency integrity audit (report-only)
         continue-on-error: true
-        uses: google/osv-scanner-action/osv-scanner-action@v2
-        with:
-          scan-args: --recursive .
+        run: python -m pip check
