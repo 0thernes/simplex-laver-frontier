@@ -24,3 +24,5 @@ justfile text eol=lf
 *.tsr binary
 *.ots binary
 *.tar.gz binary
+*.html text eol=lf
+*.csv text eol=lf
