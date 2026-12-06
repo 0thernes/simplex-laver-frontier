@@ -8,10 +8,10 @@
     "Palomar.main_quantum_simplex_entanglement",
     "Palomar.main_ld_atlas_flagship"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ],
-  "enable_nanoda": true
+  ]
 }

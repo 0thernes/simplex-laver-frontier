@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
 version: v0.4
@@ -14,10 +14,11 @@ project:
     = 387,420,489 maps yielding exactly 198 non-isomorphic (1,115 labeled) solutions — correcting Mazzotta
     (2020/2025, Comm. Math. 33(3))''s reported 202 by 4; and (4) the Universal Sub-Haar Rack Entanglement
     Barrier plus constructive infinite AME(4,4^m) 2-unitary braided YBE gates.'
-  authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, github:0thernes)
-  responsible_maintainers:
-  - Alexander Stephen Donahue (0_0@0thernes.art, github:0thernes)
+  authors: &id001
+  - name: Alexander Stephen Donahue
+    github: 0thernes
+    orcid: 0009-0006-8168-9648
+  responsible_maintainers: *id001
   license: Apache-2.0
 classification:
   arxiv:
@@ -36,13 +37,13 @@ sources:
   - Alexander Stephen Donahue
   id: https://github.com/0thernes/simplex-laver-frontier
   type: original-proof
-  relationship: formalizes
+  relationship: other
   note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not peer reviewed).
 - title: Set-theoretical solutions of the pentagon equation
   authors:
   - Marzia Mazzotta
   id: https://doi.org/10.46298/cm.13199
-  type: article
+  type: paper
   relationship: other
   note: Exhaustive machine-checked erratum correcting the order-3 pentagon non-isomorphic count from 202
     to exact 198 across all 3^18 maps.
