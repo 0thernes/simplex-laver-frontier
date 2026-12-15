@@ -42,7 +42,7 @@ sources:
 - title: Set-theoretical solutions of the pentagon equation
   authors:
   - Marzia Mazzotta
-  id: https://doi.org/10.46298/cm.13199
+  id: https://doi.org/10.46298/cm.12763
   type: paper
   relationship: other
   note: Exhaustive machine-checked erratum correcting the order-3 pentagon non-isomorphic count from 202

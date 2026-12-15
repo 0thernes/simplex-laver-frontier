@@ -175,9 +175,12 @@ def run_1000_checks(cycle: int) -> list[dict]:
     fy_root = yaml.safe_load((ROOT / "formalization.yaml").read_text(encoding="utf-8"))
     fy_lean = yaml.safe_load((ROOT / "lean/formalization.yaml").read_text(encoding="utf-8"))
     comp = json.loads((ROOT / "lean/comparator.json").read_text(encoding="utf-8"))
+    fy_root_meta = fy_root.get("legacy_metadata", fy_root)
+    fy_lean_meta = fy_lean.get("legacy_metadata", fy_lean)
     s2_meta = [
         ("conflict", "formalization.yaml", "Root & lean formalization.yaml match toolchain v4.35.0 & 28,700 theorems",
-         fy_root["lean_toolchain"] == fy_lean["lean_toolchain"] == "leanprover/lean4:v4.35.0" and fy_root["theorem_counts"]["total_lean_theorems"] == fy_lean["total_lean_theorems"] == 28700),
+         fy_root_meta["lean_toolchain"] == fy_lean_meta["lean_toolchain"] == "leanprover/lean4:v4.35.0"
+         and fy_root_meta["theorem_counts"]["total_lean_theorems"] == fy_lean_meta["theorem_counts"]["total_lean_theorems"] == 28700),
         ("conflict", "lean/comparator.json", "Comparator config references PalomarChallenge/PalomarSolution & standard axioms",
          "Palomar" in json.dumps(comp) and "propext" in json.dumps(comp)),
         ("gap", "lean/STATEMENT_FIDELITY.md", "STATEMENT_FIDELITY.md audits all claims C1..C4c",
@@ -419,7 +422,12 @@ def run_1000_checks(cycle: int) -> list[dict]:
         ("paper/main.tex includes Independent Researcher Spokane", "Independent Researcher, Spokane, WA, USA" in tex_src),
         ("paper/main.tex includes CRediT & AI-Assistance & COI", all(k in tex_src for k in ("CRediT", "AI-Assistance", "Competing Interests"))),
         ("paper/main.tex states Laver I_3 remains OPEN", "remains \\textbf{open}" in tex_src),
-        ("paper/main.tex cites exact Mazzotta DOI 10.46298/cm.12763 in refs.bib", "10.46298/cm.12763" in bib_src and "cm.16958" not in bib_src),
+        ("paper/main.tex cites exact Mazzotta DOI 10.46298/cm.12763 in refs.bib and formalization.yaml",
+         "10.46298/cm.12763" in bib_src and "cm.16958" not in bib_src
+         and "10.46298/cm.12763" in (ROOT / "formalization.yaml").read_text(encoding="utf-8")
+         and "cm.13199" not in (ROOT / "formalization.yaml").read_text(encoding="utf-8")
+         and "10.46298/cm.12763" in (ROOT / "lean/formalization.yaml").read_text(encoding="utf-8")
+         and "cm.13199" not in (ROOT / "lean/formalization.yaml").read_text(encoding="utf-8")),
         ("paper/main.tex uses upright \\code & \\tagk", r"\ttfamily\upshape" in tex_src),
         ("paper/main.tex states exact 28,700 Lean theorems", "28{,}700" in tex_src),
         ("paper/main.tex states exact 24,806 LD-ETP pairs", "24{,}806" in tex_src),
